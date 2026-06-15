@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AZURA — 3 Approaches</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:wght@200;300;400;500&family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,300&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:#0f0f0f;font-family:'Inter',sans-serif;padding:32px 20px 100px;}
+
+h1{text-align:center;color:#fff;font-size:13px;letter-spacing:6px;text-transform:uppercase;font-weight:300;margin-bottom:6px;}
+.sub{text-align:center;color:rgba(255,255,255,0.35);font-size:11px;letter-spacing:2px;text-transform:uppercase;margin-bottom:36px;}
+
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:1200px;margin:0 auto;}
+
+.card{border-radius:8px;overflow:hidden;cursor:pointer;border:2px solid transparent;transition:border-color 0.25s,transform 0.2s;}
+.card:hover{transform:translateY(-4px);}
+.card.selected{border-color:#c9a84c;}
+
+.preview{height:320px;overflow:hidden;position:relative;}
+.label{position:absolute;top:12px;left:12px;z-index:10;width:28px;height:28px;background:#c9a84c;color:#000;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;border-radius:2px;}
+.info{background:#1a1a1a;padding:18px 20px;}
+.info h3{color:#fff;font-size:14px;font-weight:500;margin-bottom:6px;}
+.info p{color:rgba(255,255,255,0.45);font-size:11px;line-height:1.6;}
+.badge{display:inline-block;background:rgba(201,168,76,0.15);color:#c9a84c;font-size:9px;letter-spacing:2px;text-transform:uppercase;padding:3px 10px;border-radius:20px;margin-bottom:8px;}
+
+/* ── APPROACH A: CLEAN BOLD (estatiqs-inspired) ── */
+.a-wrap{height:100%;background:#fff;display:flex;flex-direction:column;}
+.a-nav{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;border-bottom:1px solid #eee;flex-shrink:0;}
+.a-nav-logo{font-family:'Inter',sans-serif;font-size:13px;font-weight:700;letter-spacing:3px;color:#0a0a0a;}
+.a-nav-links{display:flex;gap:14px;}
+.a-nav-links span{font-size:8px;color:#888;letter-spacing:1px;}
+.a-nav-cta{background:#0a0a0a;color:#fff;font-size:8px;letter-spacing:1px;padding:6px 14px;border-radius:20px;}
+.a-hero{flex:1;display:flex;flex-direction:column;justify-content:center;padding:24px 18px 18px;background:#fff;position:relative;overflow:hidden;}
+.a-hero::after{content:'';position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1582407947304-fd86f028f716?w=800&q=60') center/cover no-repeat;opacity:0.06;}
+.a-badge{display:inline-flex;align-items:center;gap:6px;font-size:8px;letter-spacing:2px;text-transform:uppercase;color:#555;border:1px solid #ddd;padding:5px 12px;border-radius:20px;margin-bottom:16px;width:fit-content;position:relative;z-index:1;}
+.a-badge::before{content:'';width:6px;height:6px;background:#c9a84c;border-radius:50%;flex-shrink:0;}
+.a-h1{font-size:36px;font-weight:800;color:#0a0a0a;line-height:1.05;letter-spacing:-1.5px;position:relative;z-index:1;}
+.a-h1 em{color:#aaa;font-style:normal;}
+.a-p{font-size:10px;color:#666;line-height:1.7;margin-top:12px;max-width:300px;position:relative;z-index:1;}
+.a-btns{display:flex;gap:8px;margin-top:14px;position:relative;z-index:1;}
+.a-btn1{background:#0a0a0a;color:#fff;font-size:8px;letter-spacing:1px;padding:8px 16px;border-radius:20px;}
+.a-btn2{border:1px solid #ddd;color:#555;font-size:8px;letter-spacing:1px;padding:8px 14px;border-radius:20px;}
+.a-stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #eee;flex-shrink:0;}
+.a-stat{padding:10px 14px;border-right:1px solid #eee;}
+.a-stat:last-child{border-right:none;}
+.a-stat .v{font-size:18px;font-weight:700;color:#0a0a0a;letter-spacing:-0.5px;}
+.a-stat .l{font-size:7px;color:#aaa;text-transform:uppercase;letter-spacing:1.5px;margin-top:1px;}
+
+/* ── APPROACH B: LUXURY DARK ── */
+.b-wrap{height:100%;background:#060606;display:flex;flex-direction:column;position:relative;overflow:hidden;}
+.b-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&q=60') center/cover no-repeat;opacity:0.15;}
+.b-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(6,6,6,0.7) 0%,rgba(6,6,6,0.4) 50%,rgba(6,6,6,0.9) 100%);}
+.b-nav{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid rgba(201,168,76,0.15);position:relative;z-index:2;}
+.b-logo{font-family:'Cormorant Garamond',serif;font-size:16px;font-weight:300;letter-spacing:8px;color:#fff;text-transform:uppercase;}
+.b-links{display:flex;gap:16px;}
+.b-links span{font-size:7px;letter-spacing:3px;color:rgba(255,255,255,0.4);text-transform:uppercase;}
+.b-cta{border:1px solid rgba(201,168,76,0.4);color:#c9a84c;font-size:7px;letter-spacing:3px;text-transform:uppercase;padding:6px 14px;}
+.b-hero{flex:1;display:flex;flex-direction:column;justify-content:center;padding:22px 18px;position:relative;z-index:2;}
+.b-eyebrow{font-size:8px;letter-spacing:5px;color:#c9a84c;text-transform:uppercase;margin-bottom:14px;}
+.b-h1{font-family:'Cormorant Garamond',serif;font-size:38px;font-weight:300;color:#fff;line-height:1.08;letter-spacing:-0.5px;}
+.b-h1 em{color:#c9a84c;font-style:italic;}
+.b-p{font-size:10px;color:rgba(255,255,255,0.45);line-height:1.7;margin-top:12px;max-width:280px;}
+.b-rule{width:40px;height:1px;background:#c9a84c;margin:14px 0;}
+.b-btn{display:inline-flex;align-items:center;gap:8px;font-size:8px;letter-spacing:3px;text-transform:uppercase;color:#c9a84c;border:1px solid rgba(201,168,76,0.3);padding:8px 16px;}
+.b-scroll{position:absolute;bottom:14px;right:18px;z-index:2;display:flex;flex-direction:column;align-items:center;gap:4px;}
+.b-scroll span{font-size:7px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,0.2);writing-mode:vertical-lr;}
+
+/* ── APPROACH C: EDITORIAL SPLIT ── */
+.c-wrap{height:100%;background:#F7F3EE;display:flex;flex-direction:column;}
+.c-nav{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;border-bottom:1px solid #E5DED4;flex-shrink:0;}
+.c-logo{font-family:'Cormorant Garamond',serif;font-size:15px;font-weight:400;letter-spacing:6px;color:#111;text-transform:uppercase;}
+.c-links{display:flex;gap:14px;}
+.c-links span{font-size:7px;letter-spacing:2px;color:#888;text-transform:uppercase;}
+.c-cta{background:#111;color:#fff;font-size:7px;letter-spacing:2px;text-transform:uppercase;padding:6px 14px;}
+.c-hero{flex:1;display:grid;grid-template-columns:1fr 1fr;overflow:hidden;}
+.c-left{background:#F7F3EE;padding:20px 16px;display:flex;flex-direction:column;justify-content:center;gap:10px;}
+.c-eyebrow{font-size:7px;letter-spacing:4px;text-transform:uppercase;color:#B8913F;display:flex;align-items:center;gap:8px;}
+.c-eyebrow::before{content:'';width:20px;height:1px;background:#B8913F;}
+.c-h1{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:300;color:#111;line-height:1.15;font-style:italic;}
+.c-h1 strong{font-style:normal;font-weight:600;color:#B8913F;}
+.c-p{font-size:9px;color:#777;line-height:1.65;}
+.c-metrics{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px;}
+.c-metric{border-left:2px solid #B8913F;padding-left:8px;}
+.c-metric .v{font-family:'Cormorant Garamond',serif;font-size:20px;color:#111;font-weight:300;}
+.c-metric .l{font-size:7px;letter-spacing:2px;text-transform:uppercase;color:#aaa;}
+.c-cta2{display:inline-flex;align-items:center;gap:8px;font-size:7px;letter-spacing:3px;text-transform:uppercase;color:#B8913F;}
+.c-cta2::after{content:'';width:20px;height:1px;background:#B8913F;}
+.c-right{background:url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=600&q=70') center/cover no-repeat;position:relative;}
+.c-right::after{content:'';position:absolute;inset:0;background:linear-gradient(to right,#F7F3EE 0%,transparent 30%);}
+
+/* Selected bar */
+#selbar{display:none;position:fixed;bottom:0;left:0;right:0;background:#c9a84c;color:#000;padding:14px 24px;align-items:center;justify-content:center;font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;z-index:100;}
+</style>
+</head>
+<body>
+
+<h1>AZURA — Design Direction</h1>
+<p class="sub">3 approaches for the homepage · Click to select</p>
+
+<div class="grid">
+
+  <!-- A -->
+  <div class="card" onclick="pick('a','A — Clean Bold')">
+    <div class="preview">
+      <div class="label">A</div>
+      <div class="a-wrap">
+        <div class="a-nav">
+          <span class="a-nav-logo">AZURA</span>
+          <div class="a-nav-links"><span>Projects</span><span>Process</span><span>About</span></div>
+          <span class="a-nav-cta">Book a Call</span>
+        </div>
+        <div class="a-hero">
+          <div class="a-badge">Real Estate Investment · Cartagena</div>
+          <div class="a-h1">Invest smarter.<br><em>Not harder.</em></div>
+          <p class="a-p">Direct access to luxury developments in Cartagena — at prices US & European investors simply can't find at home.</p>
+          <div class="a-btns">
+            <span class="a-btn1">See Opportunities →</span>
+            <span class="a-btn2">How it works</span>
+          </div>
+        </div>
+        <div class="a-stats">
+          <div class="a-stat"><div class="v">3–5×</div><div class="l">ROI vs. USA</div></div>
+          <div class="a-stat"><div class="v">$0</div><div class="l">Middlemen</div></div>
+          <div class="a-stat"><div class="v">100%</div><div class="l">Transparent</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="info">
+      <div class="badge">Mi recomendación</div>
+      <h3>A — Clean Bold</h3>
+      <p>Fondo blanco, tipografía Inter ultra-bold, estilo estatiqs.com. Moderno, confiable, directo. Perfecto para inversores de USA/Europa que esperan esto.</p>
+    </div>
+  </div>
+
+  <!-- B -->
+  <div class="card" onclick="pick('b','B — Luxury Dark')">
+    <div class="preview">
+      <div class="label">B</div>
+      <div class="b-wrap">
+        <div class="b-bg"></div>
+        <div class="b-overlay"></div>
+        <div class="b-nav">
+          <span class="b-logo">AZURA</span>
+          <div class="b-links"><span>Projects</span><span>Process</span><span>About</span></div>
+          <span class="b-cta">Book a Call</span>
+        </div>
+        <div class="b-hero">
+          <div class="b-eyebrow">Luxury Real Estate · Cartagena de Indias</div>
+          <div class="b-h1">Where your capital<br>works <em>harder.</em></div>
+          <p class="b-p">Direct from developers. No intermediaries. Luxury properties with ROI that outperforms any market in the US or Europe.</p>
+          <div class="b-rule"></div>
+          <span class="b-btn">Explore Investments →</span>
+        </div>
+        <div class="b-scroll"><span>Scroll</span></div>
+      </div>
+    </div>
+    <div class="info">
+      <h3>B — Luxury Dark</h3>
+      <p>Fondo negro, foto de propiedad, Cormorant Garamond + oro. Atmósfera premium-exclusiva. Más emocional, menos "banco". Para marca que quiere sentirse como Sotheby's.</p>
+    </div>
+  </div>
+
+  <!-- C -->
+  <div class="card" onclick="pick('c','C — Editorial Split')">
+    <div class="preview">
+      <div class="label">C</div>
+      <div class="c-wrap">
+        <div class="c-nav">
+          <span class="c-logo">AZURA</span>
+          <div class="c-links"><span>Projects</span><span>Process</span><span>Invest</span></div>
+          <span class="c-cta">Book a Call</span>
+        </div>
+        <div class="c-hero">
+          <div class="c-left">
+            <span class="c-eyebrow">Investment Real Estate</span>
+            <div class="c-h1">Your capital,<br><strong>3× the return.</strong><br>Cartagena.</div>
+            <p class="c-p">Luxury developments, direct from builders. The opportunity US & European investors have been missing.</p>
+            <div class="c-metrics">
+              <div class="c-metric"><div class="v">3–5×</div><div class="l">ROI vs. home</div></div>
+              <div class="c-metric"><div class="v">0</div><div class="l">Middlemen</div></div>
+            </div>
+            <span class="c-cta2">See Projects</span>
+          </div>
+          <div class="c-right"></div>
+        </div>
+      </div>
+    </div>
+    <div class="info">
+      <h3>C — Editorial Split</h3>
+      <p>Fondo crema, Cormorant Garamond, layout partido texto/imagen. Elegante y profesional. Híbrido entre lujo y modernidad. Como una revista de arquitectura premium.</p>
+    </div>
+  </div>
+
+</div>
+
+<div id="selbar"><span></span></div>
+
+<script>
+function pick(c,label){
+  document.querySelectorAll('.card').forEach(el=>el.classList.remove('selected'));
+  document.querySelector('[onclick="pick(\''+c+'\',\''+label+'\')"]').classList.add('selected');
+  const bar=document.getElementById('selbar');
+  bar.style.display='flex';
+  bar.querySelector('span').textContent='✓ Selected: '+label;
+  try{window.parent&&window.parent.postMessage({type:'choice',choice:c,text:label},'*');}catch(e){}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AZURA — Hero v4</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:wght@200;300;400;500&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:#fff;font-family:'Inter',sans-serif;color:#0a0a0a;}
+.page{max-width:1280px;margin:0 auto;border:1px solid #e5e5e5;border-top:none;}
+
+/* ── LOGO ── */
+.azura-logo{display:flex;flex-direction:column;align-items:center;gap:0;line-height:1;cursor:pointer;}
+.azura-logo .wordmark{
+  font-family:'Playfair Display',Georgia,serif;
+  font-size:26px;font-weight:400;
+  letter-spacing:10px;
+  color:inherit;
+  text-transform:uppercase;
+  line-height:1;
+}
+.azura-logo .subline{
+  display:flex;align-items:center;gap:5px;
+  margin-top:4px;
+}
+.azura-logo .subline .rule{width:18px;height:0.7px;background:currentColor;opacity:0.7;}
+.azura-logo .subline .city-text{
+  font-family:'DM Sans',sans-serif;
+  font-size:7px;font-weight:300;
+  letter-spacing:3.5px;
+  text-transform:uppercase;
+  color:inherit;opacity:0.85;
+  display:flex;align-items:center;gap:2px;
+}
+.palm-icon{display:inline-block;width:10px;height:14px;position:relative;top:-1px;}
+
+/* ── NAV ── */
+.nav{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 48px;height:72px;
+  background:#fff;border-bottom:1px solid #ebebeb;
+  position:sticky;top:0;z-index:50;
+}
+.nav-links{display:flex;gap:32px;}
+.nav-links a{font-size:13px;font-weight:400;color:#666;text-decoration:none;}
+.nav-links a:hover{color:#0a0a0a;}
+.nav-cta{background:#0a0a0a;color:#fff;font-size:12px;font-weight:500;padding:11px 22px;border-radius:40px;cursor:pointer;white-space:nowrap;}
+
+/* ── HERO ── */
+.hero{position:relative;background:#fff;overflow:hidden;}
+.hero-img{
+  width:100%;height:600px;
+  object-fit:cover;object-position:center 30%;
+  display:block;
+  mask-image:linear-gradient(to bottom,black 0%,black 45%,transparent 92%);
+  -webkit-mask-image:linear-gradient(to bottom,black 0%,black 45%,transparent 92%);
+}
+.hero-content{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  text-align:center;padding:60px 48px 130px;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:9px;
+  font-size:10px;font-weight:500;letter-spacing:2px;text-transform:uppercase;
+  color:#111;border:1.5px solid rgba(0,0,0,0.14);
+  background:rgba(255,255,255,0.85);backdrop-filter:blur(12px);
+  padding:8px 18px;border-radius:40px;margin-bottom:36px;
+}
+.hero-badge .dot{width:5px;height:5px;background:#0a0a0a;border-radius:50%;flex-shrink:0;}
+.hero-h1{
+  font-family:'Inter',sans-serif;
+  font-size:clamp(52px,6.5vw,88px);
+  font-weight:800;line-height:1.0;letter-spacing:-3.5px;
+  margin-bottom:24px;
+}
+.hero-h1 .dark{color:#0a0a0a;}
+.hero-h1 .muted{color:#ababab;}
+.hero-sub{font-size:16px;font-weight:300;color:#555;line-height:1.75;max-width:520px;margin:0 auto 38px;font-family:'DM Sans',sans-serif;}
+.hero-btns{display:flex;gap:12px;justify-content:center;}
+.btn-dark{background:#0a0a0a;color:#fff;font-size:13px;font-weight:500;padding:14px 28px;border-radius:40px;display:inline-flex;align-items:center;gap:8px;cursor:pointer;}
+.btn-outline{background:#fff;color:#0a0a0a;font-size:13px;font-weight:400;padding:14px 28px;border-radius:40px;border:1.5px solid #d5d5d5;cursor:pointer;}
+
+/* ── LOGOS ── */
+.logos{border-top:1px solid #ebebeb;border-bottom:1px solid #ebebeb;background:#f9f9f9;padding:24px 48px;display:flex;align-items:center;gap:52px;overflow:hidden;}
+.logos-label{font-size:9px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#bbb;white-space:nowrap;flex-shrink:0;}
+.logos-items{display:flex;gap:44px;align-items:center;}
+.logo-text{font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:#c8c8c8;}
+
+/* ── BIG SECTION ── */
+.big-section{padding:110px 48px 80px;border-bottom:1px solid #ebebeb;text-align:center;}
+.eyebrow{font-size:10px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#bbb;margin-bottom:22px;}
+.big-h{font-family:'Inter',sans-serif;font-size:clamp(44px,5.5vw,72px);font-weight:800;line-height:1.05;letter-spacing:-2px;}
+.big-h .dark{color:#0a0a0a;}
+.big-h .muted{color:#c5c5c5;}
+
+/* ── PILLARS ── */
+.pillars{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid #ebebeb;}
+.pillar{padding:44px 36px;border-right:1px solid #ebebeb;}
+.pillar:last-child{border-right:none;}
+.pillar-n{font-size:10px;font-weight:700;letter-spacing:2px;color:#e0e0e0;margin-bottom:18px;}
+.pillar-t{font-size:17px;font-weight:700;letter-spacing:-0.3px;color:#0a0a0a;margin-bottom:10px;line-height:1.25;}
+.pillar-d{font-size:13px;font-weight:300;color:#888;line-height:1.75;font-family:'DM Sans',sans-serif;}
+
+/* ── PROJECTS ── */
+.projects{padding:80px 0 100px;}
+.projects-head{padding:0 48px 52px;display:flex;align-items:flex-end;justify-content:space-between;}
+.proj-h{font-family:'Inter',sans-serif;font-size:clamp(38px,4.5vw,60px);font-weight:800;letter-spacing:-2px;line-height:1.05;}
+.proj-h .dark{color:#0a0a0a;}
+.proj-h .muted{color:#c5c5c5;}
+.proj-eyebrow{font-size:10px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#bbb;margin-bottom:14px;}
+.see-all{font-size:13px;font-weight:500;color:#0a0a0a;border-bottom:1.5px solid #0a0a0a;padding-bottom:2px;cursor:pointer;white-space:nowrap;}
+.proj-scroll{display:flex;gap:18px;padding:0 48px;overflow-x:auto;scrollbar-width:none;}
+.proj-card{flex-shrink:0;width:340px;border-radius:18px;overflow:hidden;border:1px solid #ebebeb;}
+.proj-img{height:230px;background:center/cover no-repeat;position:relative;}
+.proj-tag{position:absolute;top:14px;left:14px;background:rgba(255,255,255,0.92);backdrop-filter:blur(6px);font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#0a0a0a;padding:5px 13px;border-radius:40px;}
+.proj-body{padding:22px 24px 26px;}
+.proj-loc{font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#bbb;margin-bottom:8px;}
+.proj-name{font-size:19px;font-weight:700;letter-spacing:-0.3px;color:#0a0a0a;margin-bottom:8px;line-height:1.2;}
+.proj-roi{font-size:13px;color:#666;font-family:'DM Sans',sans-serif;}
+.proj-roi b{color:#0a0a0a;}
+.proj-price{font-size:22px;font-weight:800;letter-spacing:-0.5px;color:#0a0a0a;margin-top:14px;}
+.proj-price small{font-size:11px;font-weight:400;color:#bbb;}
+
+/* ── PROCESS ── */
+.process{padding:100px 48px;border-top:1px solid #ebebeb;background:#f9f9f9;}
+.proc-head{text-align:center;margin-bottom:68px;}
+.proc-h{font-family:'Inter',sans-serif;font-size:clamp(36px,4vw,54px);font-weight:800;letter-spacing:-1.5px;}
+.proc-h .dark{color:#0a0a0a;}
+.proc-h .muted{color:#c5c5c5;}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:0;}
+.step{padding:0 28px;position:relative;}
+.step:not(:last-child)::after{content:'→';position:absolute;right:-6px;top:13px;font-size:14px;color:#ddd;}
+.step-n{width:40px;height:40px;border-radius:50%;background:#0a0a0a;color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-bottom:18px;}
+.step-t{font-size:14px;font-weight:700;color:#0a0a0a;margin-bottom:8px;line-height:1.3;}
+.step-d{font-size:12px;font-weight:300;color:#888;line-height:1.65;font-family:'DM Sans',sans-serif;}
+
+/* ── CTA ── */
+.cta{background:#0a0a0a;padding:110px 48px;text-align:center;}
+.cta-badge{display:inline-block;border:1px solid rgba(255,255,255,0.12);color:rgba(255,255,255,0.4);font-size:9px;font-weight:600;letter-spacing:3px;text-transform:uppercase;padding:7px 18px;border-radius:40px;margin-bottom:40px;}
+.cta-h{font-family:'Inter',sans-serif;font-size:clamp(40px,5vw,70px);font-weight:800;letter-spacing:-2px;color:#fff;line-height:1.05;margin-bottom:20px;}
+.cta-h em{color:#444;font-style:normal;}
+.cta-sub{font-size:16px;font-weight:300;color:rgba(255,255,255,0.4);max-width:460px;margin:0 auto 44px;line-height:1.75;font-family:'DM Sans',sans-serif;}
+.cta-btn{background:#fff;color:#0a0a0a;font-size:14px;font-weight:600;padding:16px 34px;border-radius:40px;display:inline-flex;align-items:center;gap:10px;cursor:pointer;}
+
+/* ── NOTE ── */
+.note{background:#fffbf0;border:1px solid #f0e6c0;padding:16px 20px;margin:16px;border-radius:8px;font-size:12px;color:#886600;line-height:1.6;}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- NOTE FOR USER -->
+  <div class="note">
+    ⚠️ <strong>Para usar tu logo e imagen real:</strong> Guarda el logo PNG como <code>C:\Users\LENOVO\Desktop\AZURA WEBSITE\logo.png</code> y el render como <code>hero-bg.jpg</code> en la misma carpeta. Cuando estén ahí, actualizo el mockup para usar los archivos reales.
+  </div>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <!-- AZURA LOGO — Playfair Display (más fiel al original) -->
+    <div class="azura-logo" style="color:#0a0a0a;">
+      <div class="wordmark">AZURA</div>
+      <div class="subline">
+        <span class="rule"></span>
+        <span class="city-text">
+          CAR
+          <!-- Palm tree SVG — exact geometry from logo -->
+          <svg width="9" height="13" viewBox="0 0 9 13" fill="none" style="display:inline-block;vertical-align:middle;">
+            <path d="M4.5 12 C4.2 9 4 6.5 4.5 4" stroke="currentColor" stroke-width="0.8" stroke-linecap="round"/>
+            <path d="M4.5 5.5 C3 4 1 3.5 0 4.2 C1 4.7 3 5 4.5 6.2" stroke="currentColor" stroke-width="0.7" stroke-linecap="round"/>
+            <path d="M4.5 6.2 C3 5 1 5 0 6.2 C1.2 6.2 3 6.2 4.5 7.2" stroke="currentColor" stroke-width="0.7" stroke-linecap="round"/>
+            <path d="M4.5 5.5 C6 4 8 3.5 9 4.2 C8 4.7 6 5 4.5 6.2" stroke="currentColor" stroke-width="0.7" stroke-linecap="round"/>
+            <path d="M4.5 6.2 C6 5 8 5 9 6.2 C7.8 6.2 6 6.2 4.5 7.2" stroke="currentColor" stroke-width="0.7" stroke-linecap="round"/>
+            <path d="M4.5 4 C4.4 2.5 4.4 1.2 4.5 0" stroke="currentColor" stroke-width="0.5" stroke-linecap="round"/>
+          </svg>
+          AGENA
+        </span>
+        <span class="rule"></span>
+      </div>
+    </div>
+
+    <div class="nav-links">
+      <a href="#">Projects</a>
+      <a href="#">Our Process</a>
+      <a href="#">Why Cartagena</a>
+      <a href="#">About</a>
+    </div>
+    <div class="nav-cta">Private Consultation →</div>
+  </nav>
+
+  <!-- HERO — using similar tropical modern villa from Unsplash -->
+  <div class="hero">
+    <img class="hero-img"
+      src="https://images.unsplash.com/photo-1613977257363-707ba9348227?w=1400&q=85"
+      alt="Luxury development Cartagena"/>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="dot"></span>
+        Exclusive Real Estate · Cartagena de Indias, Colombia
+      </div>
+      <h1 class="hero-h1">
+        <span class="dark">Where capital</span><br>
+        <span class="dark">finds its</span><br>
+        <span class="muted">finest return.</span>
+      </h1>
+      <p class="hero-sub">
+        Private access to Cartagena's most exceptional developments —
+        acquired directly from developers, structured for investors who demand more.
+      </p>
+      <div class="hero-btns">
+        <div class="btn-dark">Explore Opportunities →</div>
+        <div class="btn-outline">How We Work</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LOGOS -->
+  <div class="logos">
+    <span class="logos-label">Exclusive Developer Partners</span>
+    <div class="logos-items">
+      <span class="logo-text">Constructora Caribe</span>
+      <span class="logo-text">Grupo Élite</span>
+      <span class="logo-text">Bancolombia</span>
+      <span class="logo-text">Desarrollo Bolívar</span>
+      <span class="logo-text">Davivienda</span>
+    </div>
+  </div>
+
+  <!-- INVESTMENT CASE -->
+  <div class="big-section">
+    <div class="eyebrow">The Investment Case</div>
+    <h2 class="big-h">
+      <span class="dark">Exceptional assets.</span><br>
+      <span class="muted">Unrivalled returns.</span>
+    </h2>
+  </div>
+
+  <!-- 4 PILLARS -->
+  <div class="pillars">
+    <div class="pillar">
+      <div class="pillar-n">01</div>
+      <div class="pillar-t">Direct from Developers</div>
+      <div class="pillar-d">No commissions, no intermediaries. We source directly — ensuring you access the finest properties at the most competitive terms available.</div>
+    </div>
+    <div class="pillar">
+      <div class="pillar-n">02</div>
+      <div class="pillar-t">Fully Transparent & Legal</div>
+      <div class="pillar-d">Every acquisition is notarized, documented, and executed in full compliance with Colombian law. Your investment is protected at every stage.</div>
+    </div>
+    <div class="pillar">
+      <div class="pillar-n">03</div>
+      <div class="pillar-t">Private Banking Access</div>
+      <div class="pillar-d">For clients who require financing, we have exclusive arrangements with Colombia's leading financial institutions — seamlessly integrated into your purchase.</div>
+    </div>
+    <div class="pillar">
+      <div class="pillar-n">04</div>
+      <div class="pillar-t">A Dedicated Team of Three</div>
+      <div class="pillar-d">From first conversation to title deed, our three specialists are with you — without exception, without delegation, without compromise.</div>
+    </div>
+  </div>
+
+  <!-- PROJECTS -->
+  <div class="projects">
+    <div class="projects-head">
+      <div>
+        <div class="proj-eyebrow">Current Portfolio</div>
+        <h3 class="proj-h">
+          <span class="dark">Curated developments.</span><br>
+          <span class="muted">Exceptional yields.</span>
+        </h3>
+      </div>
+      <div class="see-all">View full portfolio →</div>
+    </div>
+    <div class="proj-scroll">
+      <div class="proj-card">
+        <div class="proj-img" style="background-image:url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=700&q=75');"></div>
+        <div class="proj-body">
+          <div class="proj-loc">Bocagrande · Cartagena</div>
+          <div class="proj-name">Mozambique Lagoons</div>
+          <div class="proj-roi">Projected yield: <b>14–18% p.a.</b></div>
+          <div class="proj-price">From $180,000 <small>USD</small></div>
+        </div>
+      </div>
+      <div class="proj-card">
+        <div class="proj-img" style="background-image:url('https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=700&q=75');"></div>
+        <div class="proj-body">
+          <div class="proj-loc">Isla Barú · Cartagena</div>
+          <div class="proj-name">Barú Ocean Residences</div>
+          <div class="proj-roi">Projected yield: <b>16–20% p.a.</b></div>
+          <div class="proj-price">From $220,000 <small>USD</small></div>
+        </div>
+      </div>
+      <div class="proj-card">
+        <div class="proj-img" style="background-image:url('https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=700&q=75');"></div>
+        <div class="proj-body">
+          <div class="proj-loc">Centro Histórico · Cartagena</div>
+          <div class="proj-name">Colonial House Boutique</div>
+          <div class="proj-roi">Projected yield: <b>12–15% p.a.</b></div>
+          <div class="proj-price">From $350,000 <small>USD</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROCESS -->
+  <div class="process">
+    <div class="proc-head">
+      <div class="eyebrow">Our Approach</div>
+      <h2 class="proc-h">
+        <span class="dark">Five steps.</span>
+        <span class="muted"> Absolute clarity.</span>
+      </h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-n">01</div>
+        <div class="step-t">Private Consultation</div>
+        <div class="step-d">A confidential conversation — your goals, your capital, your timeline.</div>
+      </div>
+      <div class="step">
+        <div class="step-n">02</div>
+        <div class="step-t">Curated Selection</div>
+        <div class="step-d">Only developments that align precisely with your investment criteria.</div>
+      </div>
+      <div class="step">
+        <div class="step-n">03</div>
+        <div class="step-t">Legal Due Diligence</div>
+        <div class="step-d">Every detail verified. Every document reviewed. Zero ambiguity before you commit.</div>
+      </div>
+      <div class="step">
+        <div class="step-n">04</div>
+        <div class="step-t">Acquisition & Financing</div>
+        <div class="step-d">Coordinated with developers and banking partners for a seamless close.</div>
+      </div>
+      <div class="step">
+        <div class="step-n">05</div>
+        <div class="step-t">You Hold Title</div>
+        <div class="step-d">Fully documented ownership, backed by Colombian law. Your asset. Your returns.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta">
+    <div class="cta-badge">By Inquiry Only</div>
+    <h2 class="cta-h">
+      The opportunity<br>
+      <em>begins with a call.</em>
+    </h2>
+    <p class="cta-sub">
+      Reserve a private consultation with our team. We work with a select number of clients — and we treat every one with the same discretion and dedication.
+    </p>
+    <div class="cta-btn">Request a Private Consultation →</div>
+  </div>
+
+</div>
+</body>
+</html>

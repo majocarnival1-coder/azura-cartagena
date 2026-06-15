@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dirección visual — AZURA</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:wght@200;300;400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<script>
+let selected = null;
+function select(choice) {
+  document.querySelectorAll('.card').forEach(c => c.classList.remove('selected'));
+  const card = document.querySelector('[data-choice="'+choice+'"]');
+  if (card) { card.classList.add('selected'); selected = choice; }
+  const bar = document.getElementById('selbar');
+  const labels = { a: 'A — Ultra Lujo', b: 'B — Editorial Moderno', c: 'C — Clean Corporativo' };
+  bar.style.display = 'flex';
+  bar.querySelector('span').textContent = '✓ Seleccionado: ' + (labels[choice]||choice);
+}
+</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:#111;color:#fff;font-family:'DM Sans',sans-serif;padding:32px 24px 80px;}
+h1{text-align:center;font-family:'Cormorant Garamond',serif;font-weight:300;font-size:28px;letter-spacing:4px;color:#c9a84c;text-transform:uppercase;margin-bottom:8px;}
+.sub{text-align:center;font-size:12px;letter-spacing:2px;color:rgba(255,255,255,0.35);text-transform:uppercase;margin-bottom:40px;}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:1100px;margin:0 auto;}
+.card{border:1px solid rgba(255,255,255,0.08);cursor:pointer;transition:border-color 0.3s,transform 0.2s;border-radius:4px;overflow:hidden;background:#0d0d0d;}
+.card:hover{border-color:rgba(201,168,76,0.4);transform:translateY(-3px);}
+.card.selected{border-color:#c9a84c;border-width:2px;}
+.card-letter{position:absolute;top:12px;left:12px;width:26px;height:26px;background:#c9a84c;color:#000;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;letter-spacing:1px;}
+.preview{position:relative;height:280px;overflow:hidden;}
+.card-body{padding:20px;}
+.card-body h3{font-size:15px;font-weight:400;margin-bottom:6px;}
+.card-body p{font-size:12px;color:rgba(255,255,255,0.45);line-height:1.6;}
+
+/* === PREVIEW A: ULTRA LUJO === */
+.preview-a{background:#060606;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;position:relative;}
+.preview-a::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 60% 40%,rgba(201,168,76,0.08),transparent 65%);}
+.preview-a .logo{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:300;letter-spacing:12px;color:#fff;text-transform:uppercase;}
+.preview-a .rule{width:60px;height:1px;background:#c9a84c;margin:6px 0;}
+.preview-a .tagline{font-size:8px;letter-spacing:5px;color:rgba(255,255,255,0.35);text-transform:uppercase;}
+.preview-a .nav{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:1px solid rgba(255,255,255,0.06);}
+.preview-a .nav-logo{font-family:'Cormorant Garamond',serif;font-size:14px;letter-spacing:6px;color:#fff;}
+.preview-a .nav-links{display:flex;gap:16px;}
+.preview-a .nav-links span{font-size:7px;letter-spacing:3px;color:rgba(255,255,255,0.4);text-transform:uppercase;}
+.preview-a .btn{margin-top:20px;border:1px solid rgba(201,168,76,0.4);padding:8px 22px;font-size:7px;letter-spacing:4px;color:#c9a84c;text-transform:uppercase;}
+.preview-a .bg-text{position:absolute;bottom:-10px;left:50%;transform:translateX(-50%);font-family:'Cormorant Garamond',serif;font-size:90px;font-weight:300;color:rgba(255,255,255,0.025);letter-spacing:10px;white-space:nowrap;}
+
+/* === PREVIEW B: EDITORIAL MODERNO === */
+.preview-b{background:#F5F0E8;display:grid;grid-template-columns:1fr 1fr;position:relative;overflow:hidden;}
+.preview-b .left{padding:20px;display:flex;flex-direction:column;justify-content:center;gap:8px;}
+.preview-b .left .eyebrow{font-size:7px;letter-spacing:4px;color:#B8913F;text-transform:uppercase;}
+.preview-b .left h2{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:300;color:#111;line-height:1.2;font-style:italic;}
+.preview-b .left p{font-size:9px;color:#666;line-height:1.6;}
+.preview-b .left .cta{display:inline-flex;align-items:center;gap:8px;font-size:7px;letter-spacing:3px;text-transform:uppercase;color:#B8913F;margin-top:8px;}
+.preview-b .right{background:linear-gradient(135deg,#1a120a,#2d1e0e);position:relative;overflow:hidden;}
+.preview-b .right::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,transparent,rgba(0,0,0,0.3));}
+.preview-b .nav-b{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:#F5F0E8;border-bottom:1px solid #E5DED4;grid-column:1/-1;z-index:2;}
+.preview-b .nav-b .logo-b{font-family:'Cormorant Garamond',serif;font-size:14px;letter-spacing:5px;color:#111;}
+.preview-b .nav-b .links-b{display:flex;gap:14px;}
+.preview-b .nav-b .links-b span{font-size:7px;letter-spacing:2px;color:#888;text-transform:uppercase;}
+.preview-b-wrap{display:grid;grid-template-rows:auto 1fr;height:280px;}
+.preview-b-nav{background:#F5F0E8;border-bottom:1px solid #E5DED4;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;}
+.preview-b-nav .lb{font-family:'Cormorant Garamond',serif;font-size:13px;letter-spacing:5px;color:#111;}
+.preview-b-nav .ls{display:flex;gap:12px;}
+.preview-b-nav .ls span{font-size:7px;letter-spacing:2px;color:#888;text-transform:uppercase;}
+.preview-b-body{display:grid;grid-template-columns:1fr 1fr;flex:1;}
+.preview-b-body .bl{background:#F5F0E8;padding:20px 16px;display:flex;flex-direction:column;justify-content:center;gap:7px;}
+.preview-b-body .bl .ey{font-size:7px;letter-spacing:4px;color:#B8913F;text-transform:uppercase;}
+.preview-b-body .bl h2{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:300;color:#111;line-height:1.25;font-style:italic;}
+.preview-b-body .bl p{font-size:8px;color:#777;line-height:1.55;}
+.preview-b-body .bl .ct{font-size:7px;letter-spacing:3px;text-transform:uppercase;color:#B8913F;margin-top:6px;display:flex;align-items:center;gap:6px;}
+.preview-b-body .bl .ct::after{content:'';display:block;width:20px;height:1px;background:#B8913F;}
+.preview-b-body .br{background:linear-gradient(145deg,#1a130b 0%,#2e2014 100%);}
+
+/* === PREVIEW C: CLEAN CORPORATIVO === */
+.preview-c{background:#fff;position:relative;overflow:hidden;}
+.preview-c-nav{background:#fff;border-bottom:1px solid #eee;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;}
+.preview-c-nav .lc{font-family:'Inter',sans-serif;font-size:14px;font-weight:500;letter-spacing:2px;color:#111;}
+.preview-c-nav .lc span{color:#0066CC;}
+.preview-c-nav .linksC{display:flex;gap:14px;}
+.preview-c-nav .linksC span{font-size:8px;color:#666;}
+.preview-c-nav .cta-c{font-size:8px;background:#0066CC;color:#fff;padding:6px 14px;border-radius:3px;}
+.preview-c-hero{background:linear-gradient(135deg,#0a1628,#0d2347);padding:28px 16px;display:flex;flex-direction:column;gap:10px;}
+.preview-c-hero .tag{font-size:7px;letter-spacing:3px;color:rgba(255,255,255,0.5);text-transform:uppercase;display:flex;align-items:center;gap:6px;}
+.preview-c-hero .tag::before{content:'';display:block;width:16px;height:1px;background:rgba(255,255,255,0.3);}
+.preview-c-hero h2{font-family:'Inter',sans-serif;font-size:22px;font-weight:500;color:#fff;line-height:1.25;}
+.preview-c-hero h2 span{color:#5599FF;}
+.preview-c-hero p{font-size:9px;color:rgba(255,255,255,0.55);line-height:1.55;max-width:260px;}
+.preview-c-hero .btns{display:flex;gap:8px;margin-top:4px;}
+.preview-c-hero .b1{font-size:8px;background:#0066CC;color:#fff;padding:7px 16px;border-radius:3px;}
+.preview-c-hero .b2{font-size:8px;border:1px solid rgba(255,255,255,0.2);color:rgba(255,255,255,0.6);padding:7px 14px;border-radius:3px;}
+.preview-c-stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #eee;background:#fff;}
+.preview-c-stats div{padding:12px 14px;border-right:1px solid #eee;}
+.preview-c-stats div:last-child{border-right:none;}
+.preview-c-stats .sv{font-family:'Inter',sans-serif;font-size:18px;font-weight:600;color:#0066CC;}
+.preview-c-stats .sl{font-size:7px;color:#999;text-transform:uppercase;letter-spacing:1px;}
+
+#selbar{display:none;position:fixed;bottom:0;left:0;right:0;background:#c9a84c;color:#000;padding:14px 24px;align-items:center;justify-content:center;font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;}
+</style>
+</head>
+<body>
+<h1>Dirección Visual</h1>
+<p class="sub">¿Cuál es el look & feel de AZURA? · Haz clic para seleccionar</p>
+
+<div class="cards">
+
+  <!-- A: ULTRA LUJO -->
+  <div class="card" data-choice="a" onclick="select('a')">
+    <div class="preview">
+      <div class="preview-a">
+        <div class="preview-a nav">
+          <span class="nav-logo">AZURA</span>
+          <div class="nav-links">
+            <span>Proyectos</span><span>Servicios</span><span>Contacto</span>
+          </div>
+        </div>
+        <div class="bg-text">AZURA</div>
+        <div class="logo">AZURA</div>
+        <div class="rule"></div>
+        <div class="tagline">Real Estate · Cartagena de Indias</div>
+        <div class="btn">Descubrir →</div>
+      </div>
+      <div class="card-letter">A</div>
+    </div>
+    <div class="card-body">
+      <h3>Ultra Lujo — Negro & Oro</h3>
+      <p>Fondo negro profundo, tipografía Cormorant Garamond, detalles en oro #C9A84C. Atmósfera de exclusividad máxima. Como Sotheby's o Four Seasons Residences.</p>
+    </div>
+  </div>
+
+  <!-- B: EDITORIAL MODERNO -->
+  <div class="card" data-choice="b" onclick="select('b')">
+    <div class="preview" style="padding:0;overflow:hidden;">
+      <div class="preview-b-wrap" style="height:280px;display:flex;flex-direction:column;">
+        <div class="preview-b-nav">
+          <span class="lb">AZURA</span>
+          <div class="ls"><span>Proyectos</span><span>Equipo</span><span>Contacto</span></div>
+        </div>
+        <div class="preview-b-body" style="flex:1;">
+          <div class="bl">
+            <span class="ey">Agencia Inmobiliaria</span>
+            <h2>Propiedades extraordinarias en el Caribe</h2>
+            <p>Especialistas en bienes raíces de lujo. Cartagena de Indias.</p>
+            <span class="ct">Ver proyectos</span>
+          </div>
+          <div class="br"></div>
+        </div>
+      </div>
+      <div class="card-letter">B</div>
+    </div>
+    <div class="card-body">
+      <h3>Editorial Moderno — Crema & Oro</h3>
+      <p>Fondo crema/parchment, negro editorial, gold accent cálido. Split layout con imagen. Inspirado en revistas de arquitectura y diseño de interiores.</p>
+    </div>
+  </div>
+
+  <!-- C: CLEAN CORPORATIVO -->
+  <div class="card" data-choice="c" onclick="select('c')">
+    <div class="preview" style="padding:0;overflow:hidden;">
+      <div style="display:flex;flex-direction:column;height:280px;">
+        <div class="preview-c-nav">
+          <span class="lc">AZ<span>URA</span></span>
+          <div class="linksC"><span>Proyectos</span><span>Servicios</span><span>Equipo</span></div>
+          <span class="cta-c">Contactar</span>
+        </div>
+        <div class="preview-c-hero" style="flex:1;">
+          <div class="tag">Agencia inmobiliaria de lujo</div>
+          <h2>Tu mejor inversión<br>en <span>Cartagena</span></h2>
+          <p>Azura conecta compradores e inversores con las propiedades más exclusivas del Caribe colombiano.</p>
+          <div class="btns"><span class="b1">Ver propiedades</span><span class="b2">Contactar</span></div>
+        </div>
+        <div class="preview-c-stats">
+          <div><div class="sv">150+</div><div class="sl">Propiedades</div></div>
+          <div><div class="sv">12 años</div><div class="sl">Experiencia</div></div>
+          <div><div class="sv">98%</div><div class="sl">Satisfacción</div></div>
+        </div>
+      </div>
+      <div class="card-letter">C</div>
+    </div>
+    <div class="card-body">
+      <h3>Clean Corporativo — Azul & Blanco</h3>
+      <p>Estilo tech/SaaS aplicado al real estate. Limpio, confiable, profesional. Parecido a estatiqs.com. Más accesible, menos exclusivo.</p>
+    </div>
+  </div>
+
+</div>
+
+<div id="selbar"><span></span></div>
+
+</body>
+</html>

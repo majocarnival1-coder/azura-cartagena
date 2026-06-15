@@ -1,0 +1,2436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AZURA — Cartagena</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,600&family=DM+Sans:wght@200;300;400;500&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;scroll-padding-top:80px;}
+body{background:#fff;font-family:'Inter',sans-serif;color:#0a0a0a;overflow-x:hidden;}
+
+/* ── GRAIN OVERLAY ── */
+body::after{
+  content:'';position:fixed;inset:0;
+  opacity:0.028;pointer-events:none;z-index:9999;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ── SCROLL ANIMATIONS ── */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity 0.85s cubic-bezier(.16,1,.3,1),transform 0.85s cubic-bezier(.16,1,.3,1);}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.reveal-left{opacity:0;transform:translateX(-40px);transition:opacity 0.85s cubic-bezier(.16,1,.3,1),transform 0.85s cubic-bezier(.16,1,.3,1);}
+.reveal-left.visible{opacity:1;transform:translateX(0);}
+.reveal-right{opacity:0;transform:translateX(40px);transition:opacity 0.85s cubic-bezier(.16,1,.3,1),transform 0.85s cubic-bezier(.16,1,.3,1);}
+.reveal-right.visible{opacity:1;transform:translateX(0);}
+.delay-1{transition-delay:0.1s;}
+.delay-2{transition-delay:0.2s;}
+.delay-3{transition-delay:0.3s;}
+.delay-4{transition-delay:0.4s;}
+
+/* ── NAV ── */
+.nav{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 60px;height:80px;
+  background:rgba(255,255,255,0.92);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border-bottom:1px solid rgba(0,0,0,0.06);
+  position:sticky;top:0;z-index:100;
+  transition:box-shadow 0.3s;
+}
+.nav.scrolled{box-shadow:0 2px 40px rgba(0,0,0,0.06);}
+.nav-logo img{height:44px;mix-blend-mode:multiply;}
+.nav-links{display:flex;gap:36px;}
+.nav-links a{font-size:13px;font-weight:400;color:#666;text-decoration:none;letter-spacing:0.2px;transition:color 0.2s;}
+.nav-links a:hover{color:#0a0a0a;}
+.nav-cta{
+  background:#0a0a0a;color:#fff;
+  font-size:12px;font-weight:500;letter-spacing:0.4px;
+  padding:12px 26px;border-radius:40px;cursor:pointer;
+  transition:transform 0.2s,box-shadow 0.2s;
+}
+.nav-cta:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(0,0,0,0.2);}
+.lang-toggle{
+  display:flex;align-items:center;
+  border:1px solid #ddd;border-radius:100px;
+  overflow:hidden;margin-right:12px;cursor:pointer;
+  font-size:11px;font-weight:700;letter-spacing:1px;
+}
+.lang-opt{padding:7px 13px;transition:background 0.2s,color 0.2s;color:#aaa;user-select:none;}
+.lang-opt.active{background:#0a0a0a;color:#fff;}
+.lang-opt:hover:not(.active){background:#f5f5f5;color:#0a0a0a;}
+
+/* ── HERO ── */
+.hero{
+  position:relative;
+  background:#f8f7f5;
+  overflow:hidden;
+  height:100vh;min-height:680px;
+  display:flex;align-items:center;
+}
+/* Animated window light — two slow rays from upper right */
+.hero::before{
+  content:'';
+  position:absolute;
+  inset:-40% -30%;
+  background:linear-gradient(
+    -52deg,
+    transparent 24%,
+    rgba(255,244,215,0.0) 32%,
+    rgba(255,241,208,0.38) 41%,
+    rgba(255,239,202,0.46) 50%,
+    rgba(255,244,215,0.18) 59%,
+    transparent 67%
+  );
+  pointer-events:none;
+  z-index:0;
+  animation:winRay1 22s ease-in-out infinite;
+  will-change:transform,opacity;
+}
+.hero::after{
+  content:'';
+  position:absolute;
+  inset:-40% -30%;
+  background:
+    linear-gradient(
+      -42deg,
+      transparent 46%,
+      rgba(255,248,222,0.22) 56%,
+      rgba(255,246,216,0.30) 64%,
+      transparent 74%
+    ),
+    radial-gradient(ellipse 55% 65% at 92% 4%, rgba(255,245,218,0.28) 0%, transparent 100%);
+  pointer-events:none;
+  z-index:0;
+  animation:winRay2 32s ease-in-out infinite;
+  will-change:transform;
+}
+@keyframes winRay1{
+  0%   {transform:rotate(0deg) translate(0%,0%);      opacity:1;}
+  20%  {transform:rotate(-2deg) translate(-6%,-2%);   opacity:0.72;}
+  45%  {transform:rotate(1.2deg) translate(5%,1%);    opacity:1.1;}
+  70%  {transform:rotate(-1.2deg) translate(-3%,2%);  opacity:0.85;}
+  100% {transform:rotate(0deg) translate(0%,0%);      opacity:1;}
+}
+@keyframes winRay2{
+  0%   {transform:rotate(0deg) translate(0%,0%);}
+  30%  {transform:rotate(1.6deg) translate(7%,-2.5%);}
+  65%  {transform:rotate(-1deg) translate(-4%,2%);}
+  100% {transform:rotate(0deg) translate(0%,0%);}
+}
+.hero-content{
+  width:100%;
+  display:flex;flex-direction:row;
+  align-items:center;justify-content:center;
+  padding:0 72px;
+  gap:52px;
+  position:relative;z-index:1;
+}
+.hero-text{
+  flex:1;
+  max-width:560px;
+  text-align:left;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:9px;font-weight:700;letter-spacing:3px;text-transform:uppercase;
+  color:#999;margin-bottom:28px;
+  animation:fadeDown 1s 0.3s both;
+}
+.hero-badge .dot{width:4px;height:4px;background:#999;border-radius:50%;}
+.hero-h1{
+  font-family:'Inter',sans-serif;
+  font-size:clamp(44px,5.5vw,88px);
+  font-weight:800;line-height:0.95;letter-spacing:-4px;
+  margin-bottom:24px;
+  animation:fadeUp 1.1s 0.5s both;
+}
+.hero-h1 .light{color:#0a0a0a;}
+.hero-h1 .dim{color:#d4d0cb;}
+.hero-sub{
+  font-family:'DM Sans',sans-serif;
+  font-size:16px;font-weight:400;
+  color:#888;
+  line-height:1.8;max-width:420px;margin-bottom:40px;
+  animation:fadeUp 1.1s 0.7s both;
+}
+.hero-btns{
+  display:flex;gap:12px;
+  animation:fadeUp 1.1s 0.9s both;
+}
+/* Laptop mockup — real photo */
+.hero-laptop{
+  flex-shrink:0;
+  height:min(640px, 76vh);
+  width:auto;
+  animation:fadeUp 1.3s 0.6s both;
+}
+.laptop-img-wrap{
+  position:relative;
+  height:100%;
+  width:auto;
+  display:inline-block;
+  -webkit-mask-image:radial-gradient(
+    ellipse 68% 70% at 50% 54%,
+    black 10%,
+    rgba(0,0,0,0.75) 32%,
+    rgba(0,0,0,0.25) 54%,
+    transparent 72%
+  );
+  mask-image:radial-gradient(
+    ellipse 68% 70% at 50% 54%,
+    black 10%,
+    rgba(0,0,0,0.75) 32%,
+    rgba(0,0,0,0.25) 54%,
+    transparent 72%
+  );
+}
+.laptop-img{
+  height:100%;width:auto;
+  display:block;
+  pointer-events:none;
+  user-select:none;
+}
+.laptop-display{
+  position:absolute;
+  top:41%;left:23.1%;
+  width:52.2%;height:26.1%;
+  overflow:hidden;
+  border-radius:2px;
+  background:#000;
+}
+@media(max-width:1200px){
+  .hero-laptop{height:min(520px,72vh);}
+}
+@media(max-width:900px){
+  .hero-content{flex-direction:column;text-align:center;padding:0 32px 80px;gap:40px;}
+  .hero-text{text-align:center;}
+  .hero-btns{justify-content:center;}
+  .hero-laptop{height:min(380px,50vh);}
+}
+/* Content inside laptop display */
+.laptop-slide{
+  position:absolute;inset:0;
+  background-size:cover;opacity:0;
+  will-change:transform,opacity;
+}
+.laptop-drone{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;z-index:1;
+  opacity:1;transition:opacity 1.2s ease;
+}
+.laptop-drone.fade-out{opacity:0;pointer-events:none;}
+.laptop-vig{
+  position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:linear-gradient(to bottom,rgba(0,0,0,0.1) 0%,transparent 30%,rgba(0,0,0,0.25) 100%);
+}
+.laptop-blackout{
+  position:absolute;inset:0;z-index:3;
+  background:#000;opacity:0;pointer-events:none;
+  transition:opacity 1.2s ease;
+}
+.laptop-blackout.in{opacity:1;}
+.laptop-blackout.out{opacity:0;transition:opacity 2.6s ease;}
+/* Ken Burns inside laptop */
+@keyframes lkb1{
+  0%  {opacity:1;transform:scale(1.0) translate(0%,0%);}
+  28% {opacity:1;transform:scale(1.08) translate(-1.5%,0.5%);}
+  33% {opacity:0;}
+  100%{opacity:0;}
+}
+@keyframes lkb2{
+  0%  {opacity:0;}
+  33% {opacity:0;transform:scale(1.12) translate(1%,0.5%);}
+  36% {opacity:1;}
+  61% {opacity:1;transform:scale(1.0) translate(0%,0%);}
+  66% {opacity:0;}
+  100%{opacity:0;}
+}
+@keyframes lkb3{
+  0%  {opacity:0;}
+  66% {opacity:0;transform:scale(1.0) translate(-2%,1%);}
+  69% {opacity:1;}
+  94% {opacity:1;transform:scale(1.1) translate(0.5%,-1%);}
+  100%{opacity:0;}
+}
+.laptop-display.playing .laptop-slide:nth-child(2){animation:lkb1 18s ease-in-out infinite both;}
+.laptop-display.playing .laptop-slide:nth-child(3){animation:lkb2 18s ease-in-out infinite both;}
+.laptop-display.playing .laptop-slide:nth-child(4){animation:lkb3 18s ease-in-out infinite both;}
+@media(max-width:900px){
+  .hero-laptop-old{display:none;}
+}
+.btn-white{
+  background:#0a0a0a;color:#fff;
+  font-size:13px;font-weight:600;
+  padding:15px 32px;border-radius:40px;cursor:pointer;
+  transition:transform 0.2s,box-shadow 0.2s;
+}
+.btn-white:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(0,0,0,0.18);}
+.btn-ghost-w{
+  background:transparent;color:#0a0a0a;
+  font-size:13px;font-weight:400;
+  padding:15px 32px;border-radius:40px;cursor:pointer;
+  border:1px solid rgba(0,0,0,0.15);
+  transition:border-color 0.2s,color 0.2s;
+}
+.btn-ghost-w:hover{border-color:#0a0a0a;}
+.hero-scroll{
+  position:absolute;bottom:36px;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  animation:fadeUp 1s 1.4s both;
+  z-index:1;
+}
+.hero-scroll span{font-size:8px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#bbb;}
+.scroll-line{width:1px;height:40px;background:linear-gradient(to bottom,#bbb,transparent);animation:scrollPulse 2s infinite;}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(32px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-16px);}to{opacity:1;transform:translateY(0);}}
+@keyframes scrollPulse{0%,100%{opacity:0.3;}50%{opacity:1;}}
+
+/* ── STATS STRIP ── */
+.stats{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  background:#0a0a0a;
+}
+.stat{
+  padding:36px 40px;border-right:1px solid rgba(255,255,255,0.06);
+  display:flex;flex-direction:column;gap:6px;
+}
+.stat:last-child{border-right:none;}
+.stat-v{
+  font-family:'Inter',sans-serif;
+  font-size:42px;font-weight:800;letter-spacing:-2px;
+  color:#fff;line-height:1;
+}
+.stat-v sup{font-size:20px;font-weight:600;color:rgba(255,255,255,0.4);}
+.stat-l{font-size:11px;font-weight:300;color:rgba(255,255,255,0.35);letter-spacing:0.5px;font-family:'DM Sans',sans-serif;}
+
+/* ── TRUST BAR ── */
+.trust{
+  border-bottom:1px solid #ebebeb;
+  background:#f9f9f9;padding:28px 60px;
+  display:flex;align-items:center;gap:52px;overflow:hidden;
+}
+.trust-label{font-size:9px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#bbb;white-space:nowrap;flex-shrink:0;}
+.trust-items{display:flex;gap:48px;align-items:center;flex-wrap:wrap;}
+.trust-item{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#ccc;}
+
+/* ── SECTION ── */
+.section{padding:120px 60px;}
+.eyebrow{font-size:9px;font-weight:700;letter-spacing:3.5px;text-transform:uppercase;color:#bbb;margin-bottom:20px;}
+.section-h{
+  font-family:'Inter',sans-serif;
+  font-size:clamp(44px,5.5vw,78px);
+  font-weight:800;line-height:1.0;letter-spacing:-3px;
+}
+.section-h .dark{color:#0a0a0a;}
+.section-h .muted{color:#d0d0d0;}
+
+/* ── VALUE + PILLARS with video bg ── */
+.value-section{
+  position:relative;
+  overflow:hidden;
+}
+.value-video-bg{
+  position:absolute;
+  top:-20%;left:0;
+  width:100%;height:140%;
+  object-fit:cover;
+  z-index:0;
+  will-change:transform;
+  filter:brightness(1.12) contrast(1.18) saturate(1.1) hue-rotate(-8deg);
+  mix-blend-mode:normal;
+}
+.value-overlay{
+  position:absolute;inset:0;
+  background:rgba(4,4,4,0.0);
+  z-index:1;
+}
+.value-section .section{
+  position:relative;z-index:2;
+  border-bottom:1px solid rgba(255,255,255,0.08) !important;
+}
+.value-section .eyebrow{color:rgba(255,255,255,0.4);}
+.value-section .section-h .dark{color:#fff;text-shadow:0 2px 24px rgba(0,0,0,0.55);}
+.value-section .section-h .muted{color:rgba(255,255,255,0.75);text-shadow:0 2px 24px rgba(0,0,0,0.55);}
+.value-section .eyebrow{color:rgba(255,255,255,0.7);text-shadow:0 1px 8px rgba(0,0,0,0.4);}
+/* ── PILLARS ── */
+.pillars{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  border-top:1px solid #ebebeb;border-bottom:1px solid #ebebeb;
+}
+.value-section .pillars{
+  position:relative;z-index:2;
+  border-color:rgba(255,255,255,0.08);
+}
+.pillar{padding:52px 40px 56px;border-right:1px solid #ebebeb;position:relative;}
+.pillar:last-child{border-right:none;}
+.pillar::before{content:'';display:block;width:28px;height:2px;background:#0a0a0a;margin-bottom:30px;}
+.pillar-n{font-size:9px;font-weight:700;letter-spacing:3px;color:#ccc;margin-bottom:14px;}
+.pillar-t{font-size:18px;font-weight:700;letter-spacing:-0.3px;color:#0a0a0a;margin-bottom:14px;line-height:1.25;}
+.pillar-d{font-family:'DM Sans',sans-serif;font-size:14px;font-weight:400;color:#555;line-height:1.8;}
+.value-section .pillars{
+  gap:0;
+  border-color:transparent;
+  padding:24px;
+  background:rgba(255,255,255,0.06);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+  border-top:1px solid rgba(255,255,255,0.15);
+  border-bottom:1px solid rgba(255,255,255,0.08);
+}
+.value-section .pillar{
+  border-right-color:rgba(255,255,255,0.12);
+  background:rgba(255,255,255,0.05);
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+  border-radius:10px;
+  margin:6px;
+  border:1px solid rgba(255,255,255,0.13);
+  border-right:1px solid rgba(255,255,255,0.13);
+}
+.value-section .pillar:last-child{border-right:1px solid rgba(255,255,255,0.13);}
+.value-section .pillar::before{background:rgba(255,255,255,0.5);}
+.value-section .pillar-n{color:rgba(255,255,255,0.35);}
+.value-section .pillar-t{color:#fff;}
+.value-section .pillar-d{color:rgba(255,255,255,0.65);}
+
+
+
+/* ── MANIFESTO ── */
+.manifesto{
+  background:#0a0a0a;padding:130px 60px;
+  position:relative;overflow:hidden;
+  text-align:center;
+}
+.manifesto::before{
+  content:'"';
+  position:absolute;top:-40px;left:50%;transform:translateX(-50%);
+  font-family:'Playfair Display',serif;
+  font-size:320px;font-weight:700;
+  color:rgba(255,255,255,0.03);
+  line-height:1;pointer-events:none;
+  user-select:none;
+}
+.manifesto-q{
+  font-family:'Inter',sans-serif;
+  font-size:clamp(38px,4.8vw,70px);
+  font-weight:800;letter-spacing:-2.5px;
+  line-height:1.02;max-width:900px;margin:0 auto 32px;
+}
+.manifesto-q .light{color:rgba(255,255,255,0.92);}
+.manifesto-q .dim{color:rgba(255,255,255,0.22);}
+.manifesto-attr{
+  font-size:10px;font-weight:600;letter-spacing:3px;
+  text-transform:uppercase;color:rgba(255,255,255,0.18);
+}
+
+/* ── PROJECTS ── */
+.proj-layout{
+  display:grid;grid-template-columns:1fr 300px;
+  gap:64px;align-items:center;
+  padding:120px 72px;background:#fff;
+}
+.proj-left{}
+.proj-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:48px;}
+.proj-scroll{display:flex;gap:20px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;}
+.proj-scroll::-webkit-scrollbar{display:none;}
+.proj-card{
+  flex-shrink:0;width:340px;border-radius:20px;
+  overflow:hidden;border:1px solid #ebebeb;
+  transition:transform 0.3s,box-shadow 0.3s;cursor:pointer;
+}
+.proj-card:hover{transform:translateY(-6px);box-shadow:0 24px 60px rgba(0,0,0,0.1);}
+.proj-img{height:240px;background:center/cover no-repeat;position:relative;}
+.proj-phone-col{
+  display:flex;justify-content:center;align-items:center;
+  position:sticky;top:100px;
+}
+.proj-phone-wrap{position:relative;}
+.proj-phone-glow2{
+  position:absolute;width:260px;height:260px;
+  background:radial-gradient(circle,rgba(0,0,0,0.06) 0%,transparent 65%);
+  border-radius:50%;z-index:0;top:50%;left:50%;transform:translate(-50%,-50%);
+}
+.proj-phone-frame{
+  width:240px;height:500px;
+  background:#0e0e0e;border-radius:44px;
+  border:2px solid rgba(0,0,0,0.12);
+  position:relative;z-index:1;
+  box-shadow:0 40px 100px rgba(0,0,0,0.18),0 0 0 1px rgba(0,0,0,0.05);
+  overflow:hidden;
+}
+.proj-phone-island{
+  position:absolute;top:12px;left:50%;transform:translateX(-50%);
+  width:80px;height:22px;background:#000;border-radius:18px;z-index:10;
+}
+.proj-phone-screen{
+  position:absolute;inset:0;background:#fff;
+  border-radius:44px;overflow:hidden;
+  font-family:'DM Sans',sans-serif;
+}
+.pps-status{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:44px 18px 0;font-size:10px;font-weight:700;color:#0a0a0a;
+}
+.pps-bar{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:8px 18px 10px;
+}
+.phone-logo-img{height:22px;width:auto;object-fit:contain;display:block;}
+.phone-logo-dark{filter:invert(1) brightness(2);}
+.phone-logo-light{filter:none;}
+.pps-tag{font-size:8px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#bbb;background:#f5f5f5;border-radius:20px;padding:4px 10px;}
+.pps-hero-img{
+  height:118px;background:center/cover no-repeat;position:relative;
+  background-image:url('https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=500&q=80');
+}
+.pps-hero-img::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.55) 0%,transparent 55%);}
+.pps-hero-badge{position:absolute;bottom:9px;left:11px;z-index:1;background:rgba(255,255,255,0.92);color:#0a0a0a;font-size:7px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:3px 8px;border-radius:20px;}
+.pps-prop-name{font-size:13px;font-weight:800;color:#0a0a0a;letter-spacing:-0.3px;margin-bottom:1px;}
+.pps-prop-loc{font-size:8.5px;color:#bbb;letter-spacing:0.5px;}
+.pps-prop-row{display:flex;justify-content:space-between;align-items:flex-end;padding:10px 14px 0;}
+.pps-calc-wrap{padding:10px 14px 0;}
+.pps-calc-label{font-size:7.5px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#bbb;margin-bottom:5px;}
+.pps-calc-input{
+  background:#f7f7f7;border-radius:10px;padding:9px 12px;
+  display:flex;justify-content:space-between;align-items:center;
+  margin-bottom:10px;
+}
+.pps-calc-val{font-size:13px;font-weight:800;color:#0a0a0a;letter-spacing:-0.3px;}
+.pps-calc-cur{font-size:8px;color:#bbb;font-weight:600;}
+.pps-roi-box{
+  background:#0a0a0a;border-radius:12px;padding:10px 12px;
+  margin-bottom:10px;
+}
+.pps-roi-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;}
+.pps-roi-label{font-size:7.5px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.35);}
+.pps-roi-val{font-size:17px;font-weight:800;color:#fff;letter-spacing:-0.5px;}
+.pps-roi-sub{font-size:8px;color:rgba(255,255,255,0.35);}
+.pps-breakdown{display:flex;flex-direction:column;gap:5px;padding:0 14px;}
+.pps-brow{display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid #f0f0f0;}
+.pps-brow:last-child{border-bottom:none;}
+.pps-brow-left{display:flex;align-items:center;gap:6px;}
+.pps-brow-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;}
+.pps-brow-name{font-size:9px;color:#555;}
+.pps-brow-pct{font-size:10px;font-weight:700;color:#0a0a0a;}
+.pps-nav{
+  position:absolute;bottom:0;left:0;right:0;
+  background:#fff;border-top:1px solid #ebebeb;
+  display:flex;justify-content:space-around;
+  padding:8px 0 16px;
+}
+.pps-nav-item{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:7px;letter-spacing:1px;text-transform:uppercase;color:#bbb;}
+.pps-nav-item.active{color:#0a0a0a;}
+.pps-nav-icon{font-size:14px;}
+@media(max-width:1000px){.proj-layout{grid-template-columns:1fr;padding:80px 28px;}.proj-phone-col{display:none;}}
+.proj-tag{
+  position:absolute;top:16px;left:16px;
+  background:rgba(255,255,255,0.92);backdrop-filter:blur(8px);
+  font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;
+  color:#0a0a0a;padding:6px 14px;border-radius:40px;
+}
+.proj-body{padding:24px 26px 30px;}
+.proj-loc{font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#bbb;margin-bottom:8px;}
+.proj-name{font-size:21px;font-weight:700;letter-spacing:-0.5px;color:#0a0a0a;margin-bottom:8px;line-height:1.2;}
+.proj-roi{font-family:'DM Sans',sans-serif;font-size:13px;color:#666;}
+.proj-roi b{color:#0a0a0a;}
+.proj-price{font-size:24px;font-weight:800;letter-spacing:-0.8px;color:#0a0a0a;margin-top:16px;}
+.proj-price small{font-size:12px;font-weight:400;color:#bbb;}
+
+/* ── RETURNS BY THE NUMBERS ── */
+.returns-section{background:#0a0a0a;padding:120px 60px;position:relative;overflow:hidden;}
+.returns-section::before{content:'';position:absolute;bottom:-20%;left:-10%;width:700px;height:700px;border-radius:50%;background:radial-gradient(ellipse,rgba(200,169,110,0.05) 0%,transparent 70%);pointer-events:none;}
+.returns-top{text-align:center;margin-bottom:80px;}
+.returns-top .eyebrow{color:rgba(255,255,255,0.3);}
+.returns-top .section-h .dark{color:#fff;}
+.returns-top .section-h .muted{color:rgba(255,255,255,0.2);}
+.returns-top-sub{font-family:'DM Sans',sans-serif;font-size:15px;color:rgba(255,255,255,0.38);max-width:560px;margin:20px auto 0;line-height:1.7;}
+
+/* Big number row */
+.returns-kpis{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid rgba(255,255,255,0.07);margin-bottom:56px;}
+.returns-kpi{padding:40px 32px;border-right:1px solid rgba(255,255,255,0.07);text-align:center;}
+.returns-kpi:last-child{border-right:none;}
+.returns-kpi-v{font-family:'Inter',sans-serif;font-size:clamp(36px,4vw,54px);font-weight:800;letter-spacing:-2px;color:#c8a96e;line-height:1;margin-bottom:10px;}
+.returns-kpi-v sup{font-size:0.45em;vertical-align:super;letter-spacing:0;}
+.returns-kpi-v sub{font-size:0.38em;vertical-align:baseline;letter-spacing:0;opacity:0.7;}
+.returns-kpi-l{font-size:12px;font-weight:500;color:rgba(255,255,255,0.35);letter-spacing:0.3px;line-height:1.4;font-family:'DM Sans',sans-serif;}
+
+/* Case study */
+.returns-case{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.07);}
+.returns-case-left{background:#0a0a0a;padding:52px 48px;}
+.returns-case-right{background:#0a0a0a;padding:52px 48px;}
+.case-label{font-size:9px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:#c8a96e;margin-bottom:28px;}
+.case-title{font-size:22px;font-weight:800;letter-spacing:-0.5px;color:#fff;margin-bottom:8px;}
+.case-sub{font-family:'DM Sans',sans-serif;font-size:13px;color:rgba(255,255,255,0.35);margin-bottom:36px;line-height:1.6;}
+.case-rows{display:flex;flex-direction:column;gap:0;}
+.case-row{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid rgba(255,255,255,0.06);}
+.case-row:last-child{border-bottom:none;}
+.case-row-k{font-size:13px;color:rgba(255,255,255,0.4);font-family:'DM Sans',sans-serif;}
+.case-row-v{font-size:14px;font-weight:700;color:#fff;}
+.case-row-v.gold{color:#c8a96e;}
+.case-row-v.big{font-size:20px;letter-spacing:-0.5px;}
+.case-disclaimer{margin-top:16px;font-size:11px;color:rgba(255,255,255,0.18);font-family:'DM Sans',sans-serif;font-style:italic;}
+
+/* Market comparison */
+.returns-compare{margin-top:56px;}
+.compare-label{font-size:9px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:rgba(255,255,255,0.2);margin-bottom:24px;}
+.compare-bars{display:flex;flex-direction:column;gap:14px;}
+.compare-bar-row{display:grid;grid-template-columns:160px 1fr 60px;align-items:center;gap:16px;}
+.compare-bar-name{font-size:12px;color:rgba(255,255,255,0.4);font-family:'DM Sans',sans-serif;text-align:right;}
+.compare-bar-track{height:6px;background:rgba(255,255,255,0.06);border-radius:100px;overflow:hidden;}
+.compare-bar-fill{height:100%;border-radius:100px;background:rgba(255,255,255,0.15);}
+.compare-bar-fill.highlight{background:linear-gradient(90deg,#c8a96e,#e8c98e);}
+.compare-bar-pct{font-size:12px;font-weight:700;color:rgba(255,255,255,0.35);}
+.compare-bar-pct.highlight{color:#c8a96e;}
+
+@media(max-width:900px){.returns-kpis{grid-template-columns:1fr 1fr;}.returns-case{grid-template-columns:1fr;}.compare-bar-row{grid-template-columns:110px 1fr 50px;}.returns-section{padding:80px 24px;}}
+@media(max-width:600px){.returns-kpis{grid-template-columns:1fr 1fr;}.returns-kpi{padding:28px 16px;}}
+
+/* ── FOUNDERS ── */
+.founders-bg{background:#f7f7f7;padding:120px 60px;}
+.founders-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:70px;}
+.founder-card{
+  background:#fff;border:1px solid #ebebeb;
+  border-radius:20px;padding:44px 36px 48px;
+  position:relative;overflow:hidden;
+  transition:transform 0.3s,box-shadow 0.3s;
+}
+.founder-card:hover{transform:translateY(-4px);box-shadow:0 20px 60px rgba(0,0,0,0.07);}
+.founder-card::after{
+  content:'';position:absolute;
+  top:0;left:0;right:0;height:2px;
+  background:#0a0a0a;
+}
+.founder-initials{
+  width:64px;height:64px;border-radius:50%;
+  background:#0a0a0a;color:#fff;
+  font-family:'Playfair Display',serif;
+  font-size:22px;font-weight:400;font-style:italic;
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:24px;
+}
+.founder-name{
+  font-family:'Playfair Display',serif;
+  font-size:28px;font-weight:500;font-style:italic;
+  color:#0a0a0a;letter-spacing:-0.5px;margin-bottom:4px;
+}
+.founder-role{
+  font-size:10px;font-weight:600;letter-spacing:2.5px;
+  text-transform:uppercase;color:#bbb;margin-bottom:28px;
+}
+.founder-divider{width:24px;height:1.5px;background:#0a0a0a;margin-bottom:24px;}
+.founder-achievements{list-style:none;display:flex;flex-direction:column;gap:12px;}
+.founder-achievements li{
+  font-family:'DM Sans',sans-serif;
+  font-size:13.5px;font-weight:400;color:#444;
+  line-height:1.65;padding-left:14px;position:relative;
+}
+.founder-achievements li::before{
+  content:'';position:absolute;left:0;top:9px;
+  width:5px;height:1px;background:#bbb;
+}
+.founder-bio{
+  font-family:'DM Sans',sans-serif;
+  font-size:13.5px;line-height:1.75;color:#444;
+  margin-bottom:20px;
+}
+.founder-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:20px;}
+.founder-tag{
+  font-family:'DM Sans',sans-serif;
+  font-size:10px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;
+  color:#888;border:1px solid #ddd;
+  border-radius:20px;padding:5px 12px;
+}
+
+/* ── FOUNDER BRAND STRIPS (inside cards) ── */
+.founder-brands-strip{
+  margin-top:24px;
+  border-top:1px solid #ebebeb;
+  padding-top:18px;
+}
+.founder-brands-label{
+  font-size:7.5px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;
+  color:#ccc;margin-bottom:12px;
+}
+.founder-brands-outer{
+  overflow:hidden;position:relative;
+}
+.founder-brands-outer::before,.founder-brands-outer::after{
+  content:'';position:absolute;top:0;width:32px;height:100%;z-index:2;
+}
+.founder-brands-outer::before{left:0;background:linear-gradient(to right,#fff,transparent);}
+.founder-brands-outer::after{right:0;background:linear-gradient(to left,#fff,transparent);}
+.founder-brands-track{
+  display:flex;align-items:center;gap:20px;
+  width:max-content;
+  animation:brandMarquee 22s linear infinite;
+}
+.founder-brands-track:hover{animation-play-state:paused;}
+@keyframes brandMarquee{
+  0%{transform:translateX(0);}
+  100%{transform:translateX(-50%);}
+}
+.brand-name{
+  font-family:'Cormorant Garamond','Times New Roman',serif;
+  font-size:12px;font-weight:500;
+  letter-spacing:3px;text-transform:uppercase;
+  color:rgba(0,0,0,0.25);
+  white-space:nowrap;flex-shrink:0;
+  transition:color 0.3s;
+  cursor:default;
+}
+.brand-name:hover{color:rgba(0,0,0,0.55);}
+.brand-sep{
+  color:rgba(0,0,0,0.12);
+  font-size:10px;flex-shrink:0;
+}
+
+/* ── WHITE GLOVE ACCOMPANIMENT ── */
+.accompany-section{
+  background:#fff;
+  padding:120px 60px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:100px;
+  align-items:center;
+}
+.accompany-left .eyebrow{color:#aaa;}
+.accompany-left .section-h .dark{color:#0a0a0a;}
+.accompany-left .section-h .muted{color:#d0d0d0;}
+.accompany-left-sub{font-family:'DM Sans',sans-serif;font-size:16px;line-height:1.85;color:#555;margin-top:24px;margin-bottom:44px;}
+.accompany-cta{display:inline-flex;align-items:center;gap:10px;background:#0a0a0a;color:#fff;font-size:12px;font-weight:600;letter-spacing:0.5px;padding:14px 28px;border-radius:100px;cursor:pointer;transition:transform 0.2s,box-shadow 0.2s;}
+.accompany-cta:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(0,0,0,0.15);}
+.accompany-steps{display:flex;flex-direction:column;gap:0;}
+.accompany-step{display:flex;gap:24px;padding:28px 0;border-bottom:1px solid #f0f0f0;align-items:flex-start;}
+.accompany-step:last-child{border-bottom:none;}
+.accompany-step-icon{width:44px;height:44px;border-radius:50%;background:#fafafa;border:1px solid #ebebeb;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+.accompany-step-body{}
+.accompany-step-t{font-size:14px;font-weight:700;color:#0a0a0a;margin-bottom:5px;}
+.accompany-step-d{font-family:'DM Sans',sans-serif;font-size:13px;color:#888;line-height:1.65;}
+@media(max-width:900px){.accompany-section{grid-template-columns:1fr;gap:56px;padding:80px 24px;}}
+
+/* ── BANKS ── */
+.banks{padding:60px;border-top:1px solid #ebebeb;border-bottom:1px solid #ebebeb;}
+.banks-inner{display:flex;align-items:center;gap:60px;flex-wrap:wrap;}
+.banks-label{font-size:9px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#bbb;white-space:nowrap;flex-shrink:0;}
+.banks-logos{display:flex;gap:52px;align-items:center;flex-wrap:wrap;flex:1;}
+.bank-logo{
+  font-size:13px;font-weight:700;letter-spacing:1.5px;
+  color:#ccc;text-transform:uppercase;
+  transition:color 0.2s;cursor:default;
+}
+.bank-logo:hover{color:#888;}
+
+/* ── BANKING & VISA COMPLIANCE ── */
+.compliance-section{background:#fff;padding:120px 60px;}
+.compliance-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:#ebebeb;border:1px solid #ebebeb;margin-top:72px;}
+.compliance-block{background:#fff;padding:56px 48px;}
+.compliance-block-icon{font-size:26px;margin-bottom:24px;}
+.compliance-block-tag{display:inline-block;font-size:9px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#c8a96e;border:1px solid rgba(200,169,110,0.3);padding:5px 12px;border-radius:100px;margin-bottom:20px;}
+.compliance-block-t{font-size:20px;font-weight:800;letter-spacing:-0.4px;color:#0a0a0a;margin-bottom:14px;line-height:1.2;}
+.compliance-block-d{font-family:'DM Sans',sans-serif;font-size:14px;line-height:1.85;color:#666;margin-bottom:28px;}
+.compliance-points{display:flex;flex-direction:column;gap:12px;}
+.compliance-point{display:flex;align-items:flex-start;gap:12px;}
+.compliance-point-dot{width:5px;height:5px;border-radius:50%;background:#c8a96e;flex-shrink:0;margin-top:6px;}
+.compliance-point-text{font-family:'DM Sans',sans-serif;font-size:13.5px;color:#555;line-height:1.6;}
+.compliance-law{margin-top:24px;padding:16px 20px;background:#fafafa;border-left:3px solid #c8a96e;border-radius:4px;}
+.compliance-law-text{font-size:11.5px;color:#888;font-family:'DM Sans',sans-serif;line-height:1.6;}
+.compliance-law-text strong{color:#0a0a0a;font-weight:600;}
+@media(max-width:900px){.compliance-grid{grid-template-columns:1fr;}.compliance-section{padding:80px 24px;}.compliance-block{padding:44px 28px;}}
+
+/* ── PROCESS ── */
+.process-bg{background:#0a0a0a;padding:120px 60px;}
+.process-bg .eyebrow{color:rgba(255,255,255,0.2);}
+.process-bg .section-h .dark{color:#fff;}
+.process-bg .section-h .muted{color:rgba(255,255,255,0.12);}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:70px;}
+.step{padding:0 24px;position:relative;}
+.step:not(:last-child)::after{
+  content:'';position:absolute;
+  right:-1px;top:18px;
+  width:1px;height:40px;
+  background:rgba(255,255,255,0.08);
+}
+.step-n{
+  width:40px;height:40px;border-radius:50%;
+  border:1px solid rgba(255,255,255,0.15);
+  color:rgba(255,255,255,0.3);
+  font-size:11px;font-weight:600;
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:20px;letter-spacing:1px;
+}
+.step-t{font-size:14px;font-weight:600;color:#fff;margin-bottom:10px;line-height:1.3;}
+.step-d{font-family:'DM Sans',sans-serif;font-size:12.5px;font-weight:300;color:rgba(255,255,255,0.38);line-height:1.7;}
+
+/* ── PRIVACY & TRUST ── */
+.privacy-section{background:#0a0a0a;padding:120px 60px;position:relative;overflow:hidden;}
+.privacy-section::before{
+  content:'';position:absolute;top:-40%;right:-10%;
+  width:600px;height:600px;border-radius:50%;
+  background:radial-gradient(ellipse,rgba(200,169,110,0.06) 0%,transparent 70%);
+  pointer-events:none;
+}
+.privacy-top{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:72px;gap:60px;flex-wrap:wrap;}
+.privacy-top-left .eyebrow{color:rgba(255,255,255,0.35);}
+.privacy-top-left .section-h .dark{color:#fff;}
+.privacy-top-left .section-h .muted{color:rgba(255,255,255,0.22);}
+.privacy-top-right{max-width:460px;font-family:'DM Sans',sans-serif;font-size:15px;line-height:1.8;color:rgba(255,255,255,0.45);flex-shrink:0;}
+.privacy-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.07);}
+.privacy-card{background:#0a0a0a;padding:44px 36px;position:relative;}
+.privacy-card::before{content:'';display:block;width:32px;height:1.5px;background:#c8a96e;margin-bottom:28px;}
+.privacy-icon{display:flex;align-items:center;margin-bottom:20px;}
+.privacy-card-t{font-size:15px;font-weight:700;letter-spacing:-0.2px;color:#fff;margin-bottom:12px;}
+.privacy-card-d{font-family:'DM Sans',sans-serif;font-size:13.5px;line-height:1.75;color:rgba(255,255,255,0.42);}
+.privacy-badge{margin-top:60px;display:flex;align-items:center;gap:16px;padding:20px 28px;border:1px solid rgba(255,255,255,0.08);border-radius:12px;width:fit-content;}
+.privacy-badge-dot{width:8px;height:8px;border-radius:50%;background:#c8a96e;flex-shrink:0;box-shadow:0 0 10px rgba(200,169,110,0.5);}
+.privacy-badge-text{font-size:12px;font-weight:500;color:rgba(255,255,255,0.4);letter-spacing:0.3px;font-family:'DM Sans',sans-serif;}
+.legal-framework{margin-top:56px;padding-top:48px;border-top:1px solid rgba(255,255,255,0.07);}
+.legal-framework-label{font-size:9px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:rgba(255,255,255,0.2);margin-bottom:28px;}
+.legal-pills{display:flex;flex-wrap:wrap;gap:12px;}
+.legal-pill{
+  display:flex;flex-direction:column;gap:4px;
+  padding:16px 22px;
+  border:1px solid rgba(200,169,110,0.2);
+  border-radius:10px;
+  background:rgba(200,169,110,0.04);
+  min-width:200px;flex:1;
+}
+.legal-pill-name{font-size:12px;font-weight:700;color:#c8a96e;letter-spacing:0.3px;}
+.legal-pill-desc{font-size:11.5px;color:rgba(255,255,255,0.35);font-family:'DM Sans',sans-serif;line-height:1.5;}
+.legal-foreign-note{margin-top:28px;padding:16px 20px;border-left:2px solid rgba(200,169,110,0.25);background:rgba(255,255,255,0.02);border-radius:0 6px 6px 0;}
+.legal-foreign-note span{font-size:10.5px;color:rgba(255,255,255,0.28);font-family:'DM Sans',sans-serif;line-height:1.7;letter-spacing:0.1px;font-style:italic;}
+@media(max-width:900px){.privacy-grid{grid-template-columns:1fr 1fr;}.privacy-top{flex-direction:column;}.privacy-section{padding:80px 24px;}.legal-pill{min-width:140px;}}
+@media(max-width:600px){.privacy-grid{grid-template-columns:1fr;}.legal-pills{flex-direction:column;}}
+@media(max-width:600px){.privacy-grid{grid-template-columns:1fr;}}
+
+/* ── TESTIMONIALS ── */
+.testimonials-section{background:#fff;padding:120px 60px;}
+.testimonials-section .section-label{font-size:9px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:#aaa;margin-bottom:16px;text-align:center;}
+.testimonials-section .section-title{font-family:'Inter',sans-serif;font-size:clamp(28px,3.5vw,44px);font-weight:800;letter-spacing:-1.5px;color:#0a0a0a;text-align:center;margin-bottom:72px;line-height:1.1;}
+.testimonials-section .section-title span{color:#c8a96e;}
+.testimonials-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:1100px;margin:0 auto;}
+.testimonial-card{background:#fafafa;border:1px solid #ebebeb;border-radius:16px;padding:36px 32px;display:flex;flex-direction:column;gap:20px;transition:box-shadow 0.3s ease,transform 0.3s ease;}
+.testimonial-card:hover{box-shadow:0 12px 40px rgba(0,0,0,0.07);transform:translateY(-3px);}
+.testimonial-stars{display:flex;gap:4px;}
+.testimonial-star{width:14px;height:14px;}
+.testimonial-star.filled path{fill:#c8a96e;stroke:none;}
+.testimonial-star.empty path{fill:#e8e8e8;stroke:none;}
+.testimonial-quote{font-family:'DM Sans',sans-serif;font-size:15px;line-height:1.75;color:#444;flex:1;}
+.testimonial-author{display:flex;align-items:center;gap:10px;padding-top:16px;border-top:1px solid #ebebeb;}
+.testimonial-avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#c8a96e,#a07840);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;flex-shrink:0;letter-spacing:0.5px;}
+.testimonial-name{font-size:13px;font-weight:700;color:#0a0a0a;}
+.testimonial-dot{width:3px;height:3px;border-radius:50%;background:#ccc;}
+.testimonial-role{font-size:12px;color:#999;font-family:'DM Sans',sans-serif;}
+@media(max-width:900px){.testimonials-grid{grid-template-columns:1fr 1fr;}}
+@media(max-width:600px){.testimonials-grid{grid-template-columns:1fr;}.testimonials-section{padding:80px 24px;}}
+
+/* ── DEVELOPER PARTNERSHIP ── */
+.dev-partner{
+  background:#0f0f0f;
+  padding:0;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  min-height:540px;
+  position:relative;
+  overflow:hidden;
+}
+.dev-partner-left{
+  padding:100px 72px;
+  display:flex;flex-direction:column;justify-content:center;
+  border-right:1px solid rgba(255,255,255,0.06);
+  position:relative;
+}
+.dev-partner-left::before{
+  content:'';position:absolute;top:-30%;left:-20%;
+  width:500px;height:500px;border-radius:50%;
+  background:radial-gradient(ellipse,rgba(200,169,110,0.07) 0%,transparent 65%);
+  pointer-events:none;
+}
+.dev-partner-tag{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:9px;font-weight:700;letter-spacing:4px;text-transform:uppercase;
+  color:#c8a96e;margin-bottom:28px;
+}
+.dev-partner-tag::before{content:'';display:block;width:20px;height:1.5px;background:#c8a96e;}
+.dev-partner-h{
+  font-family:'Inter',sans-serif;
+  font-size:clamp(28px,3.2vw,46px);
+  font-weight:800;letter-spacing:-1.5px;
+  color:#fff;line-height:1.1;margin-bottom:20px;
+}
+.dev-partner-h em{color:#c8a96e;font-style:normal;}
+.dev-partner-sub{
+  font-family:'DM Sans',sans-serif;
+  font-size:15px;line-height:1.8;
+  color:rgba(255,255,255,0.42);
+  max-width:420px;
+  margin-bottom:40px;
+}
+.dev-partner-btn{
+  display:inline-flex;align-items:center;gap:10px;
+  background:#c8a96e;color:#0a0a0a;
+  font-size:12px;font-weight:700;letter-spacing:0.5px;
+  padding:14px 28px;border-radius:100px;cursor:pointer;
+  width:fit-content;
+  transition:background 0.2s,transform 0.2s;
+}
+.dev-partner-btn:hover{background:#dbbf80;transform:translateY(-2px);}
+.dev-partner-right{
+  padding:80px 72px;
+  display:flex;flex-direction:column;justify-content:center;gap:0;
+}
+.dev-criteria-label{font-size:9px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:rgba(255,255,255,0.2);margin-bottom:28px;}
+.dev-criteria{display:flex;flex-direction:column;}
+.dev-criterion{
+  display:flex;align-items:flex-start;gap:18px;
+  padding:22px 0;
+  border-bottom:1px solid rgba(255,255,255,0.05);
+}
+.dev-criterion:last-child{border-bottom:none;}
+.dev-criterion-n{font-size:11px;font-weight:700;color:rgba(200,169,110,0.5);letter-spacing:1px;flex-shrink:0;padding-top:2px;}
+.dev-criterion-t{font-size:14px;font-weight:700;color:#fff;margin-bottom:4px;}
+.dev-criterion-d{font-family:'DM Sans',sans-serif;font-size:12.5px;color:rgba(255,255,255,0.35);line-height:1.6;}
+@media(max-width:900px){.dev-partner{grid-template-columns:1fr;}.dev-partner-left,.dev-partner-right{padding:60px 28px;}.dev-partner-left{border-right:none;border-bottom:1px solid rgba(255,255,255,0.06);}}
+.dev-mission{
+  border-top:1px solid rgba(255,255,255,0.08);
+  padding:52px 72px;
+  background:rgba(200,169,110,0.04);
+}
+.dev-mission-inner{
+  display:flex;align-items:flex-start;gap:22px;
+  margin-bottom:44px;
+}
+.dev-mission-icon{
+  font-size:22px;color:#c8a96e;flex-shrink:0;margin-top:2px;opacity:0.7;
+}
+.dev-mission-text{
+  font-family:'DM Sans',sans-serif;
+  font-size:15px;line-height:1.85;
+  color:rgba(255,255,255,0.55);
+  max-width:820px;
+  margin:0;
+}
+.dev-mission-pillars{
+  display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:0;
+  align-items:start;
+}
+.dev-mission-pillar{}
+.dev-mission-sep{
+  width:1px;background:rgba(255,255,255,0.08);margin:0 40px;
+}
+.dev-mission-pillar-n{
+  font-size:9px;font-weight:700;letter-spacing:3.5px;text-transform:uppercase;
+  color:#c8a96e;margin-bottom:10px;
+}
+.dev-mission-pillar-d{
+  font-family:'DM Sans',sans-serif;font-size:13px;line-height:1.7;
+  color:rgba(255,255,255,0.38);
+}
+@media(max-width:900px){
+  .dev-mission{padding:44px 28px;}
+  .dev-mission-pillars{grid-template-columns:1fr;gap:28px;}
+  .dev-mission-sep{display:none;}
+}
+
+/* ── CTA ── */
+.cta-section{padding:130px 60px;text-align:center;}
+.cta-logo{margin-bottom:56px;}
+.cta-logo img{height:52px;filter:invert(1);mix-blend-mode:multiply;opacity:0.85;}
+.cta-h{
+  font-family:'Inter',sans-serif;
+  font-size:clamp(44px,5.5vw,78px);
+  font-weight:800;letter-spacing:-3px;
+  line-height:1.0;margin-bottom:24px;
+}
+.cta-h .dark{color:#0a0a0a;}
+.cta-h .muted{color:#d0d0d0;}
+.cta-sub{
+  font-family:'DM Sans',sans-serif;
+  font-size:17px;font-weight:300;color:#888;
+  max-width:460px;margin:0 auto 48px;line-height:1.8;
+}
+.cta-btn{
+  background:#0a0a0a;color:#fff;
+  font-size:14px;font-weight:600;
+  padding:18px 40px;border-radius:40px;
+  display:inline-flex;align-items:center;gap:12px;cursor:pointer;
+  transition:transform 0.2s,box-shadow 0.2s;
+  margin-bottom:16px;
+}
+.cta-btn:hover{transform:translateY(-2px);box-shadow:0 16px 40px rgba(0,0,0,0.18);}
+.cta-note{font-size:11px;color:#ccc;letter-spacing:0.5px;font-family:'DM Sans',sans-serif;}
+
+/* ── APP STORE ── */
+.app-section{
+  background:#0a0a0a;padding:100px 72px;
+  display:grid;grid-template-columns:1fr 1fr;
+  align-items:center;gap:80px;
+  position:relative;overflow:hidden;
+}
+.app-section::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 70% 80% at 30% 50%, rgba(255,255,255,0.02) 0%, transparent 60%);
+  pointer-events:none;
+}
+.app-content{position:relative;z-index:1;}
+.app-eyebrow{
+  font-size:9px;font-weight:600;letter-spacing:3px;
+  text-transform:uppercase;color:rgba(255,255,255,0.35);
+  margin-bottom:24px;
+}
+.app-tagline{
+  font-size:clamp(36px,4vw,54px);font-weight:300;
+  color:#fff;letter-spacing:-1.5px;line-height:1.08;
+  margin-bottom:20px;
+}
+.app-sub{
+  font-family:'DM Sans',sans-serif;font-size:15px;
+  line-height:1.8;color:rgba(255,255,255,0.42);
+  max-width:420px;margin-bottom:52px;
+}
+.app-row{
+  display:flex;align-items:center;gap:24px;margin-bottom:36px;flex-wrap:wrap;
+}
+.app-store-badge{
+  display:flex;align-items:center;gap:10px;
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius:12px;padding:12px 22px;
+  cursor:default;transition:background 0.2s;
+}
+.app-store-badge:hover{background:rgba(255,255,255,0.09);}
+.app-store-badge svg{width:24px;height:24px;fill:#fff;}
+.app-store-text{text-align:left;}
+.app-store-text .sub{font-size:9px;color:rgba(255,255,255,0.4);letter-spacing:1px;text-transform:uppercase;display:block;}
+.app-store-text .main{font-size:18px;font-weight:600;color:#fff;letter-spacing:-0.3px;display:block;}
+.coming-soon-badge{
+  display:inline-flex;align-items:center;gap:10px;
+  border:1px solid rgba(255,255,255,0.1);
+  padding:10px 28px;border-radius:40px;
+  font-size:10px;font-weight:600;letter-spacing:4px;
+  text-transform:uppercase;color:rgba(255,255,255,0.3);
+}
+.coming-soon-badge .pulse{
+  width:6px;height:6px;border-radius:50%;
+  background:rgba(255,255,255,0.5);
+  animation:pulse 2s infinite;
+}
+
+/* ── PHONE MOCKUP ── */
+.app-phone-wrap{
+  position:relative;z-index:1;
+  display:flex;justify-content:center;align-items:center;
+}
+.phone-frame{
+  width:270px;height:560px;
+  background:#0e0e0e;
+  border-radius:48px;
+  border:2px solid rgba(255,255,255,0.12);
+  position:relative;
+  box-shadow:0 40px 120px rgba(0,0,0,0.9),0 0 0 1px rgba(255,255,255,0.04) inset,0 20px 60px rgba(200,169,110,0.08);
+  overflow:hidden;
+}
+.phone-island{
+  position:absolute;top:14px;left:50%;transform:translateX(-50%);
+  width:90px;height:26px;background:#000;border-radius:20px;z-index:10;
+}
+.phone-screen{
+  position:absolute;inset:0;
+  background:#111;
+  overflow:hidden;
+  border-radius:48px;
+  font-family:'DM Sans',sans-serif;
+}
+/* Status bar */
+.ps-status{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:52px 22px 0;font-size:11px;font-weight:600;color:#fff;
+}
+.ps-status-right{display:flex;gap:5px;align-items:center;font-size:10px;}
+/* App top bar */
+.ps-topbar{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:10px 20px 8px;
+}
+.ps-logo{font-size:13px;font-weight:700;letter-spacing:2.5px;color:#fff;}
+.ps-avatar{
+  width:28px;height:28px;border-radius:50%;
+  background:linear-gradient(135deg,#fff,#aaa);
+  display:flex;align-items:center;justify-content:center;
+  font-size:10px;font-weight:700;color:#0a0a0a;
+}
+.ps-bell{font-size:14px;color:rgba(255,255,255,0.5);}
+/* Greeting */
+.ps-greeting{
+  padding:6px 20px 14px;
+}
+.ps-ghi{font-size:10px;color:rgba(255,255,255,0.3);margin-bottom:2px;}
+.ps-gname{font-size:15px;font-weight:600;color:#fff;letter-spacing:-0.3px;}
+/* Portfolio card */
+.ps-portfolio{
+  margin:0 16px 14px;
+  background:linear-gradient(135deg,#1a1a1a 0%,#222 50%,#181818 100%);
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius:16px;padding:16px;
+  position:relative;overflow:hidden;
+}
+.ps-portfolio::after{
+  content:'';position:absolute;top:-30px;right:-30px;
+  width:100px;height:100px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,0.06),transparent 70%);
+}
+.ps-port-label{font-size:8.5px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.3);margin-bottom:4px;}
+.ps-port-val{font-size:22px;font-weight:300;color:#fff;letter-spacing:-1px;margin-bottom:6px;}
+.ps-port-badge{
+  display:inline-flex;align-items:center;gap:4px;
+  background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.15);
+  border-radius:20px;padding:3px 8px;
+  font-size:9px;font-weight:700;color:#fff;
+}
+/* Section label */
+.ps-section-label{
+  padding:0 20px 8px;
+  font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+  color:rgba(255,255,255,0.2);
+}
+/* Horizontal scroll cards */
+.ps-cards{
+  display:flex;gap:10px;padding:0 16px 14px;
+  overflow-x:auto;
+}
+.ps-cards::-webkit-scrollbar{display:none;}
+.ps-card{
+  flex-shrink:0;width:140px;border-radius:14px;overflow:hidden;
+  border:1px solid rgba(255,255,255,0.07);
+}
+.ps-card-img{
+  height:82px;position:relative;
+}
+.ps-card-img{background:center/cover no-repeat;}
+.ps-card-img::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.45) 0%,transparent 60%);}
+.ps-card-img-tag{
+  position:absolute;bottom:7px;left:8px;z-index:1;
+  background:rgba(255,255,255,0.92);
+  color:#0a0a0a;font-size:7px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;
+  padding:2px 7px;border-radius:20px;
+}
+.ps-card-body{background:#161616;padding:10px 10px 11px;}
+.ps-card-name{font-size:11px;font-weight:700;color:#fff;margin-bottom:2px;}
+.ps-card-zone{font-size:9px;color:rgba(255,255,255,0.3);margin-bottom:6px;}
+.ps-card-price{font-size:11px;font-weight:600;color:#fff;}
+.ps-card-yield{font-size:8.5px;color:rgba(255,255,255,0.45);margin-top:1px;}
+/* Mini chart */
+.ps-chart-wrap{margin:0 16px 12px;background:#161616;border-radius:12px;padding:12px 14px;}
+.ps-chart-label{font-size:8px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.2);margin-bottom:8px;}
+.ps-chart-bars{display:flex;align-items:flex-end;gap:5px;height:32px;}
+.ps-bar{
+  flex:1;border-radius:3px 3px 0 0;
+  background:rgba(255,255,255,0.1);
+}
+.ps-bar.hi{background:rgba(255,255,255,0.7);}
+/* Bottom nav */
+.ps-nav{
+  position:absolute;bottom:0;left:0;right:0;
+  background:#0e0e0e;border-top:1px solid rgba(255,255,255,0.06);
+  display:flex;justify-content:space-around;align-items:center;
+  padding:10px 0 18px;
+}
+.ps-nav-item{
+  display:flex;flex-direction:column;align-items:center;gap:3px;
+  font-size:7.5px;letter-spacing:1px;text-transform:uppercase;
+  color:rgba(255,255,255,0.2);
+}
+.ps-nav-item.active{color:#fff;}
+.ps-nav-icon{font-size:15px;}
+/* glow ring behind phone */
+.app-phone-glow{
+  position:absolute;
+  width:340px;height:340px;
+  background:radial-gradient(circle,rgba(255,255,255,0.07) 0%,transparent 65%);
+  border-radius:50%;z-index:0;
+}
+@media(max-width:960px){
+  .app-section{grid-template-columns:1fr;text-align:center;padding:80px 28px;gap:60px;}
+  .app-sub{max-width:100%;}
+  .app-row{justify-content:center;}
+  .app-phone-wrap{order:-1;}
+}
+@keyframes pulse{0%,100%{opacity:0.4;transform:scale(1);}50%{opacity:1;transform:scale(1.4);}}
+.app-tagline{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(20px,2.5vw,34px);
+  font-weight:400;font-style:italic;
+  color:rgba(255,255,255,0.85);
+  margin-bottom:12px;letter-spacing:-0.3px;
+}
+.app-sub{
+  font-family:'DM Sans',sans-serif;
+  font-size:14px;font-weight:300;
+  color:rgba(255,255,255,0.28);
+}
+
+/* ── FOOTER ── */
+.footer{
+  padding:60px;
+  border-top:1px solid #ebebeb;
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:24px;
+}
+.footer-logo img{height:36px;filter:invert(1);mix-blend-mode:multiply;opacity:0.5;}
+.footer-links{display:flex;gap:28px;}
+.footer-links a{font-size:12px;color:#bbb;text-decoration:none;}
+.footer-legal{font-size:11px;color:#ccc;font-family:'DM Sans',sans-serif;}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <div class="nav-logo">
+    <img src="assets/logo-oficial.jpg" alt="AZURA Cartagena">
+  </div>
+  <div class="nav-links">
+    <a href="#projects" data-i18n="nav-projects">Projects</a>
+    <a href="#process" data-i18n="nav-process">Our Process</a>
+    <a href="#why-cartagena" data-i18n="nav-why">Why Cartagena</a>
+    <a href="#about" data-i18n="nav-about">About</a>
+  </div>
+  <div style="display:flex;align-items:center;">
+    <div class="lang-toggle" id="langToggle">
+      <div class="lang-opt active" data-lang="en">EN</div>
+      <div class="lang-opt" data-lang="es">ES</div>
+    </div>
+    <div class="nav-cta" data-i18n="nav-cta">Private Consultation →</div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+
+  <div class="hero-content">
+    <div class="hero-text">
+      <div class="hero-badge"><span class="dot"></span><span data-i18n="hero-badge">Exclusive Real Estate · Cartagena de Indias</span></div>
+      <h1 class="hero-h1" data-i18n-html="hero-h1">
+        <span class="light">Where capital</span><br>
+        <span class="light">meets its</span><br>
+        <span class="dim">finest return.</span>
+      </h1>
+      <p class="hero-sub" data-i18n="hero-sub">We obsess over one thing: maximizing the return on your capital. Private access to Cartagena's most coveted developments — sourced directly, structured precisely, and built to deliver the highest possible yield.</p>
+      <div class="hero-btns">
+        <div class="btn-white" data-i18n="hero-btn1">Explore Opportunities →</div>
+        <div class="btn-ghost-w" data-i18n="hero-btn2">How We Work</div>
+      </div>
+    </div>
+    <div class="hero-laptop">
+      <div class="laptop-img-wrap">
+        <img src="assets/laptop-mockup.jpg" class="laptop-img" alt="MacBook">
+        <div class="laptop-display" id="laptopDisplay">
+          <video class="laptop-drone" id="laptopDrone" autoplay muted playsinline preload="auto">
+            <source src="assets/drone.mov" type="video/mp4">
+            <source src="assets/drone.mov" type="video/quicktime">
+          </video>
+          <div class="laptop-slide" style="background-image:url('assets/prop1.jpg');background-position:center 85%;"></div>
+          <div class="laptop-slide" style="background-image:url('assets/prop2.jpg');background-position:center center;"></div>
+          <div class="laptop-slide" style="background-image:url('assets/prop3.jpg');background-position:center 40%;"></div>
+          <div class="laptop-vig"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span data-i18n="hero-scroll">Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat reveal">
+    <div class="stat-v">3–5<sup>×</sup></div>
+    <div class="stat-l" data-i18n="stat-1">Higher ROI than US & European markets</div>
+  </div>
+  <div class="stat reveal delay-1">
+    <div class="stat-v">0</div>
+    <div class="stat-l" data-i18n="stat-2">Zero intermediaries — direct from developers</div>
+  </div>
+  <div class="stat reveal delay-2">
+    <div class="stat-v">100<sup>%</sup></div>
+    <div class="stat-l" data-i18n="stat-3">Legal, notarized, fully documented</div>
+  </div>
+  <div class="stat reveal delay-3">
+    <div class="stat-v">3</div>
+    <div class="stat-l" data-i18n="stat-4">Specialists dedicated to your acquisition</div>
+  </div>
+</div>
+
+<!-- TRUST BAR — Banks & Partners -->
+<div class="trust reveal">
+  <span class="trust-label" data-i18n="trust-label">Banking Partners</span>
+  <div class="trust-items">
+    <span class="trust-item">Bancolombia</span>
+    <span class="trust-item">Davivienda</span>
+    <span class="trust-item">BBVA</span>
+    <span class="trust-item">Scotiabank</span>
+    <span class="trust-item">Banco de Bogotá</span>
+    <span class="trust-item">Banco Popular</span>
+  </div>
+</div>
+
+<!-- VALUE + PILLARS — drone video background -->
+<div class="value-section">
+  <video class="value-video-bg" id="valueBg" autoplay muted loop playsinline preload="auto">
+    <source src="assets/drone.mov" type="video/mp4">
+    <source src="assets/drone.mov" type="video/quicktime">
+  </video>
+  <div class="value-overlay"></div>
+
+  <div class="section" style="text-align:center;border-bottom:1px solid #ebebeb;">
+    <div class="eyebrow reveal" data-i18n="value-eyebrow">The Investment Case</div>
+    <h2 class="section-h reveal delay-1" data-i18n-html="value-h2">
+      <span class="dark">Exceptional assets.</span><br>
+      <span class="muted">Unrivalled returns.</span>
+    </h2>
+  </div>
+
+  <div class="pillars">
+    <div class="pillar reveal">
+      <div class="pillar-n">01</div>
+      <div class="pillar-t" data-i18n="pillar-1-t">Direct from Developers</div>
+      <div class="pillar-d" data-i18n="pillar-1-d">We work directly with Cartagena's leading developers — no intermediaries, no markups. You access the finest properties at their true value, exactly as intended.</div>
+    </div>
+    <div class="pillar reveal delay-1">
+      <div class="pillar-n">02</div>
+      <div class="pillar-t" data-i18n="pillar-2-t">100% Transparent & Secure</div>
+      <div class="pillar-d" data-i18n="pillar-2-d">Your investment and your identity are equally protected. Every transaction is legally airtight, and every piece of client data is handled with bank-level confidentiality — from first call to final deed.</div>
+    </div>
+    <div class="pillar reveal delay-2">
+      <div class="pillar-n">03</div>
+      <div class="pillar-t" data-i18n="pillar-3-t">Private Banking Access</div>
+      <div class="pillar-d" data-i18n="pillar-3-d">Lower cost of financing means higher net returns. Our exclusive banking arrangements give you access to privileged terms that significantly improve your overall yield.</div>
+    </div>
+    <div class="pillar reveal delay-3">
+      <div class="pillar-n">04</div>
+      <div class="pillar-t" data-i18n="pillar-4-t">Return-Focused, Always</div>
+      <div class="pillar-d" data-i18n="pillar-4-d">Every recommendation we make — every property, structure, and timeline — is evaluated through one lens: does this maximize your profit? That is our only mandate.</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- PROJECTS -->
+<div id="projects" class="proj-layout">
+  <!-- Left: heading + cards -->
+  <div class="proj-left">
+    <div class="proj-header">
+      <div>
+        <div class="eyebrow reveal" data-i18n="projects-eyebrow">Current Portfolio</div>
+        <h2 class="section-h reveal delay-1" data-i18n-html="projects-h2">
+          <span class="dark">Curated developments.</span><br>
+          <span class="muted">Exceptional yields.</span>
+        </h2>
+      </div>
+      <div style="font-size:13px;font-weight:500;color:#0a0a0a;border-bottom:1.5px solid #0a0a0a;padding-bottom:2px;cursor:pointer;white-space:nowrap;" class="reveal" data-i18n="projects-link">View full portfolio →</div>
+    </div>
+    <div class="proj-scroll reveal">
+      <div class="proj-card">
+        <div class="proj-img" style="background-image:url('assets/hero-bg.png');background-position:center 20%;"><span class="proj-tag">Lagoon Front</span></div>
+        <div class="proj-body">
+          <div class="proj-loc">Arroyo Grande · Cartagena</div>
+          <div class="proj-name">Mozambique Lagoons</div>
+          <div class="proj-roi">Projected yield: <b>14–18% p.a.</b></div>
+          <div class="proj-price">From $180,000 <small>USD</small></div>
+        </div>
+      </div>
+      <div class="proj-card">
+        <div class="proj-img" style="background-image:url('https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=700&q=75');"><span class="proj-tag">Ocean View</span></div>
+        <div class="proj-body">
+          <div class="proj-loc">Isla Barú · Cartagena</div>
+          <div class="proj-name">Barú Ocean Residences</div>
+          <div class="proj-roi">Projected yield: <b>16–20% p.a.</b></div>
+          <div class="proj-price">From $220,000 <small>USD</small></div>
+        </div>
+      </div>
+      <div class="proj-card">
+        <div class="proj-img" style="background-image:url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=700&q=75');"><span class="proj-tag">Historic District</span></div>
+        <div class="proj-body">
+          <div class="proj-loc">Centro Histórico · Cartagena</div>
+          <div class="proj-name">Colonial Boutique Homes</div>
+          <div class="proj-roi">Projected yield: <b>12–15% p.a.</b></div>
+          <div class="proj-price">From $350,000 <small>USD</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right: phone mockup -->
+  <div class="proj-phone-col reveal delay-2">
+    <div class="proj-phone-wrap">
+      <div class="proj-phone-glow2"></div>
+      <div class="proj-phone-frame">
+        <div class="proj-phone-island"></div>
+        <div class="proj-phone-screen">
+          <!-- Status bar -->
+          <div class="pps-status"><span>9:41</span><span style="font-size:9px;opacity:.4;">▲▲ ▬</span></div>
+          <!-- Top bar -->
+          <div class="pps-bar">
+            <img src="assets/logo-oficial.jpg" alt="AZURA" class="phone-logo-img phone-logo-light">
+            <span class="pps-tag">Calculadora</span>
+          </div>
+          <!-- Hero property photo -->
+          <div class="pps-hero-img">
+            <span class="pps-hero-badge">Ocean View · Isla Barú</span>
+          </div>
+          <!-- Property name row -->
+          <div class="pps-prop-row">
+            <div>
+              <div class="pps-prop-name">Barú Ocean Residences</div>
+              <div class="pps-prop-loc">Cartagena de Indias · Colombia</div>
+            </div>
+          </div>
+          <!-- Investment input -->
+          <div class="pps-calc-wrap">
+            <div class="pps-calc-label">Tu inversión</div>
+            <div class="pps-calc-input">
+              <span class="pps-calc-val">$900.000.000</span>
+              <span class="pps-calc-cur">COP</span>
+            </div>
+            <!-- ROI box -->
+            <div class="pps-roi-box">
+              <div class="pps-roi-top">
+                <span class="pps-roi-label">Retorno esperado / año</span>
+              </div>
+              <div class="pps-roi-val">≈ +$198.000.000</div>
+              <div class="pps-roi-sub">COP · estimado anual</div>
+            </div>
+          </div>
+          <!-- Breakdown -->
+          <div class="pps-breakdown">
+            <div class="pps-brow">
+              <div class="pps-brow-left">
+                <div class="pps-brow-dot" style="background:#0a0a0a;"></div>
+                <span class="pps-brow-name">Airbnb & Short-term Rentals</span>
+              </div>
+              <span class="pps-brow-pct">+8%</span>
+            </div>
+            <div class="pps-brow">
+              <div class="pps-brow-left">
+                <div class="pps-brow-dot" style="background:#555;"></div>
+                <span class="pps-brow-name">Arrendamiento de lujo</span>
+              </div>
+              <span class="pps-brow-pct">+7%</span>
+            </div>
+            <div class="pps-brow">
+              <div class="pps-brow-left">
+                <div class="pps-brow-dot" style="background:#aaa;"></div>
+                <span class="pps-brow-name">Valorización del sector</span>
+              </div>
+              <span class="pps-brow-pct">+7%</span>
+            </div>
+          </div>
+          <!-- Bottom nav -->
+          <div class="pps-nav">
+            <div class="pps-nav-item"><span class="pps-nav-icon">⌂</span><span>Home</span></div>
+            <div class="pps-nav-item active"><span class="pps-nav-icon">◈</span><span>Calcular</span></div>
+            <div class="pps-nav-item"><span class="pps-nav-icon">◎</span><span>Portfolio</span></div>
+            <div class="pps-nav-item"><span class="pps-nav-icon">✉</span><span>Advisor</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- RETURNS BY THE NUMBERS -->
+<div id="why-cartagena" class="returns-section">
+  <div class="returns-top">
+    <div class="eyebrow reveal" data-i18n="ret-eyebrow">Returns by the Numbers</div>
+    <h2 class="section-h reveal delay-1" data-i18n-html="ret-h2">
+      <span class="dark">Real figures.</span>
+      <span class="muted"> Real results.</span>
+    </h2>
+    <p class="returns-top-sub reveal delay-2" data-i18n="ret-sub">These are not projections built on optimism. They are grounded in Cartagena's verified market history, actual transaction data, and the structural advantages only AZURA can unlock.</p>
+  </div>
+
+  <!-- KPI row -->
+  <div class="returns-kpis reveal">
+    <div class="returns-kpi">
+      <div class="returns-kpi-v">35<sup>%</sup></div>
+      <div class="returns-kpi-l" data-i18n="kpi-1">Average pre-sale appreciation by delivery date in Cartagena's luxury corridor (2019–2024)</div>
+    </div>
+    <div class="returns-kpi">
+      <div class="returns-kpi-v">14–18<sup>%</sup></div>
+      <div class="returns-kpi-l" data-i18n="kpi-2">Gross annual rental yield — luxury short-term rentals driven by Cartagena's 1.2M+ annual international visitors</div>
+    </div>
+    <div class="returns-kpi">
+      <div class="returns-kpi-v">40<sup>%</sup></div>
+      <div class="returns-kpi-l" data-i18n="kpi-3">Lower entry price vs comparable Miami or Cancún luxury properties — with equal or higher yield potential</div>
+    </div>
+    <div class="returns-kpi">
+      <div class="returns-kpi-v">3<sup>×</sup></div>
+      <div class="returns-kpi-l" data-i18n="kpi-4">Average ROI multiple vs equivalent US or European real estate over a 5-year holding period</div>
+    </div>
+  </div>
+
+  <!-- Case study -->
+  <div class="returns-case reveal">
+    <div class="returns-case-left">
+      <div class="case-label" data-i18n="case-label">Sample Investment Scenario</div>
+      <div class="case-title" data-i18n="case-title">Mozambique Lagoons — Arroyo Grande</div>
+      <div class="case-sub" data-i18n="case-sub">Pre-sale acquisition, 3-year horizon. Based on verified comparable transactions in the same corridor.</div>
+      <div class="case-rows">
+        <div class="case-row"><span class="case-row-k" data-i18n="crow-1">Initial investment (pre-sale)</span><span class="case-row-v">$200,000 USD</span></div>
+        <div class="case-row"><span class="case-row-k" data-i18n="crow-2">Estimated value at delivery (yr 3)</span><span class="case-row-v gold">$270,000 USD</span></div>
+        <div class="case-row"><span class="case-row-k" data-i18n="crow-3">Annual rental income (post-delivery)</span><span class="case-row-v gold">$28,000–$36,000</span></div>
+        <div class="case-row"><span class="case-row-k" data-i18n="crow-4">3-year total return (capital gain + rental)</span><span class="case-row-v gold big">~$134,000</span></div>
+        <div class="case-row"><span class="case-row-k" data-i18n="crow-5">Effective 3-year ROI</span><span class="case-row-v gold big">67%</span></div>
+      </div>
+      <div class="case-disclaimer" data-i18n="case-disc">Figures based on historical market data and comparable transactions. Past performance does not guarantee future results. Projections are illustrative.</div>
+    </div>
+    <div class="returns-case-right">
+      <div class="case-label" data-i18n="compare-label">Market Comparison — Annual Yield</div>
+      <div class="case-title" data-i18n="compare-title">Why Cartagena outperforms</div>
+      <div class="case-sub" data-i18n="compare-sub">Average gross rental yield across comparable luxury residential markets.</div>
+      <div class="returns-compare">
+        <div class="compare-bars">
+          <div class="compare-bar-row">
+            <div class="compare-bar-name">Cartagena 🇨🇴</div>
+            <div class="compare-bar-track"><div class="compare-bar-fill highlight" style="width:92%"></div></div>
+            <div class="compare-bar-pct highlight">14–18%</div>
+          </div>
+          <div class="compare-bar-row">
+            <div class="compare-bar-name">Cancún 🇲🇽</div>
+            <div class="compare-bar-track"><div class="compare-bar-fill" style="width:62%"></div></div>
+            <div class="compare-bar-pct">9–11%</div>
+          </div>
+          <div class="compare-bar-row">
+            <div class="compare-bar-name">Miami 🇺🇸</div>
+            <div class="compare-bar-track"><div class="compare-bar-fill" style="width:42%"></div></div>
+            <div class="compare-bar-pct">5–7%</div>
+          </div>
+          <div class="compare-bar-row">
+            <div class="compare-bar-name">Lisbon 🇵🇹</div>
+            <div class="compare-bar-track"><div class="compare-bar-fill" style="width:38%"></div></div>
+            <div class="compare-bar-pct">4–6%</div>
+          </div>
+          <div class="compare-bar-row">
+            <div class="compare-bar-name">Dubai 🇦🇪</div>
+            <div class="compare-bar-track"><div class="compare-bar-fill" style="width:52%"></div></div>
+            <div class="compare-bar-pct">7–9%</div>
+          </div>
+          <div class="compare-bar-row">
+            <div class="compare-bar-name">London 🇬🇧</div>
+            <div class="compare-bar-track"><div class="compare-bar-fill" style="width:22%"></div></div>
+            <div class="compare-bar-pct">2–4%</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOUNDERS -->
+<div id="about" class="founders-bg">
+  <div class="eyebrow reveal" data-i18n="founders-eyebrow">The Team Behind AZURA</div>
+  <h2 class="section-h reveal delay-1" style="margin-top:4px;" data-i18n-html="founders-h2">
+    <span class="dark">Meet the founders.</span>
+  </h2>
+  <div class="founders-grid">
+
+    <div class="founder-card reveal">
+      <div class="founder-initials">M</div>
+      <div class="founder-name">Mathías</div>
+      <div class="founder-role">Co-Founder · Investment Strategy</div>
+      <div class="founder-divider"></div>
+      <ul class="founder-achievements">
+        <li>Over a decade structuring real estate investments in the Colombian Caribbean</li>
+        <li>Direct relationships with Cartagena's leading construction groups</li>
+        <li>Advisor to international family offices on emerging market positioning</li>
+        <li>Specialist in pre-sale acquisition and off-plan yield optimization</li>
+      </ul>
+    </div>
+
+    <div class="founder-card reveal delay-1">
+      <div class="founder-initials">M</div>
+      <div class="founder-name">María</div>
+      <div class="founder-role">Co-Fundadora · Comunicación, Marca & Experiencia de Cliente</div>
+      <div class="founder-divider"></div>
+      <p class="founder-bio">Comunicadora Social y Periodista de la Universidad de Cartagena, con formación en Public Speaking en Washington University. Su trayectoria abarca la presentación en televisión nacional y local, la locución radial y una destacada carrera en el mundo de la moda y el lujo internacional. Ha representado marcas de primer nivel a bordo de cruceros internacionales y ha liderado servicios de atención al cliente y traducción bilingüe en eventos corporativos de alto perfil. Su experiencia en mercados de nicho de lujo en Estados Unidos y su dominio del inglés y el español la posicionan como el puente perfecto entre AZURA y el inversionista internacional.</p>
+      <div class="founder-tags">
+        <span class="founder-tag">Luxury Brand Sales</span>
+        <span class="founder-tag">Bilingual Communications</span>
+        <span class="founder-tag">High-End Client Experience</span>
+        <span class="founder-tag">Media & Public Speaking</span>
+      </div>
+      <div class="founder-brands-strip">
+        <div class="founder-brands-label">Marcas que han confiado en la imagen de María</div>
+        <div class="founder-brands-outer">
+          <div class="founder-brands-track">
+            <span class="brand-name">PRADA</span><span class="brand-sep">·</span>
+            <span class="brand-name">LOUIS VUITTON</span><span class="brand-sep">·</span>
+            <span class="brand-name">L'ORÉAL PARIS</span><span class="brand-sep">·</span>
+            <span class="brand-name">WELLA</span><span class="brand-sep">·</span>
+            <span class="brand-name">COCA-COLA</span><span class="brand-sep">·</span>
+            <span class="brand-name">LATAM AIRLINES</span><span class="brand-sep">·</span>
+            <span class="brand-name">DIAGEO</span><span class="brand-sep">·</span>
+            <span class="brand-name">INVICTA</span><span class="brand-sep">·</span>
+            <span class="brand-name">PRADA</span><span class="brand-sep">·</span>
+            <span class="brand-name">LOUIS VUITTON</span><span class="brand-sep">·</span>
+            <span class="brand-name">L'ORÉAL PARIS</span><span class="brand-sep">·</span>
+            <span class="brand-name">WELLA</span><span class="brand-sep">·</span>
+            <span class="brand-name">COCA-COLA</span><span class="brand-sep">·</span>
+            <span class="brand-name">LATAM AIRLINES</span><span class="brand-sep">·</span>
+            <span class="brand-name">DIAGEO</span><span class="brand-sep">·</span>
+            <span class="brand-name">INVICTA</span><span class="brand-sep">·</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+  </div>
+
+
+</div>
+
+<!-- WHITE GLOVE ACCOMPANIMENT -->
+<div class="accompany-section">
+  <div class="accompany-left reveal">
+    <div class="eyebrow" data-i18n="acc-eyebrow">For International Investors</div>
+    <h2 class="section-h" data-i18n-html="acc-h2">
+      <span class="dark">We walk with you</span><br>
+      <span class="muted">every step of the way.</span>
+    </h2>
+    <p class="accompany-left-sub" data-i18n="acc-sub">From the moment you first contact us to the day you visit the property in person — we are by your side. You are never alone in this process. Our team is available, bilingual, and fully dedicated to making your experience as a foreign investor seamless, personal, and completely worry-free.</p>
+    <div class="accompany-cta" data-i18n="acc-btn">Begin Your Journey →</div>
+  </div>
+  <div class="accompany-steps reveal delay-1">
+    <div class="accompany-step">
+      <div class="accompany-step-icon">👋</div>
+      <div class="accompany-step-body">
+        <div class="accompany-step-t" data-i18n="acc-s1-t">First contact — we listen first</div>
+        <div class="accompany-step-d" data-i18n="acc-s1-d">Your first conversation with AZURA is about you — your goals, your concerns, your expectations. No pitch, no pressure. Just listening.</div>
+      </div>
+    </div>
+    <div class="accompany-step">
+      <div class="accompany-step-icon">🤝</div>
+      <div class="accompany-step-body">
+        <div class="accompany-step-t" data-i18n="acc-s2-t">You meet the team directly</div>
+        <div class="accompany-step-d" data-i18n="acc-s2-d">If you wish, you can meet us in person — in Cartagena or virtually. You will always know who is handling your investment and have direct access to them at every stage.</div>
+      </div>
+    </div>
+    <div class="accompany-step">
+      <div class="accompany-step-icon">✈️</div>
+      <div class="accompany-step-body">
+        <div class="accompany-step-t" data-i18n="acc-s3-t">We accompany you to the property</div>
+        <div class="accompany-step-d" data-i18n="acc-s3-d">When you're ready to visit, we coordinate everything — transfers, site tour, developer meetings — and we are physically present with you throughout.</div>
+      </div>
+    </div>
+    <div class="accompany-step">
+      <div class="accompany-step-icon">🏡</div>
+      <div class="accompany-step-body">
+        <div class="accompany-step-t" data-i18n="acc-s4-t">With you until the title is yours</div>
+        <div class="accompany-step-d" data-i18n="acc-s4-d">Our relationship doesn't end at closing. We remain your point of contact for post-acquisition support, rental management, and any question that arises — long after the deal is done.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BANKS & REAL ESTATE PARTNERS -->
+<div class="banks">
+  <div class="banks-inner reveal">
+    <span class="banks-label" data-i18n="banks-label">Developer & Institutional Partners</span>
+    <div class="banks-logos">
+      <span class="bank-logo">Bancolombia</span>
+      <span class="bank-logo">Davivienda</span>
+      <span class="bank-logo">BBVA Colombia</span>
+      <span class="bank-logo">Scotiabank</span>
+      <span class="bank-logo">Finca Raíz</span>
+      <span class="bank-logo">Metrocuadrado</span>
+      <span class="bank-logo">La Haus</span>
+      <span class="bank-logo">Century 21</span>
+      <span class="bank-logo">RE/MAX Colombia</span>
+      <span class="bank-logo">Habi</span>
+    </div>
+  </div>
+</div>
+
+<!-- BANKING & VISA COMPLIANCE -->
+<div class="compliance-section">
+  <div style="text-align:center;">
+    <div class="eyebrow reveal" data-i18n="comp-eyebrow">Banking & Visa · Full Compliance</div>
+    <h2 class="section-h reveal delay-1" data-i18n-html="comp-h2">
+      <span class="dark">Everything by the book.</span><br>
+      <span class="muted">Without exception.</span>
+    </h2>
+    <p style="font-family:'DM Sans',sans-serif;font-size:15px;color:#888;max-width:580px;margin:20px auto 0;line-height:1.75;" class="reveal delay-2" data-i18n="comp-intro">We do not operate in grey areas. Every banking relationship, every financing structure, and every visa pathway we support is handled through Colombia's official institutional channels — fully documented, fully legal, and fully transparent.</p>
+  </div>
+
+  <div class="compliance-grid">
+
+    <!-- BANKING -->
+    <div class="compliance-block reveal">
+      <div class="compliance-block-tag" data-i18n="comp-bank-tag">Direct Banking Alliance</div>
+      <div class="compliance-block-t" data-i18n="comp-bank-t">Direct access to Colombia's top banks — with zero intermediaries, so your financial data never leaves the right hands.</div>
+      <div class="compliance-block-d" data-i18n="comp-bank-d">AZURA holds direct institutional alliances with Colombia's leading regulated banks. There is no broker, no middleman, and no third party standing between you and your financing. Your financial information is shared only with the bank — and only what is legally required. Nothing more.</div>
+      <div class="compliance-points">
+        <div class="compliance-point"><div class="compliance-point-dot"></div><div class="compliance-point-text" data-i18n="comp-bank-1">Direct alliances with Bancolombia, Davivienda, BBVA, Scotiabank and Banco de Bogotá — negotiated at institutional level, not through brokers.</div></div>
+        <div class="compliance-point"><div class="compliance-point-dot"></div><div class="compliance-point-text" data-i18n="comp-bank-2">Your financial profile is presented directly to the bank's private wealth division — ensuring confidentiality and the most favourable terms available.</div></div>
+        <div class="compliance-point"><div class="compliance-point-dot"></div><div class="compliance-point-text" data-i18n="comp-bank-3">Every credit structure, mortgage, and payment schedule is formally notarized — leaving a clean, unambiguous legal trail that protects you at every stage.</div></div>
+        <div class="compliance-point"><div class="compliance-point-dot"></div><div class="compliance-point-text" data-i18n="comp-bank-4">Full SARLAFT compliance — Colombia's official anti-money laundering system — so your investment is legally unimpeachable from day one.</div></div>
+      </div>
+      <div class="compliance-law">
+        <div class="compliance-law-text" data-i18n="comp-bank-law"><strong>Legal framework:</strong> Decreto 663 de 1993 (Estatuto Orgánico del Sistema Financiero) · Ley 526 de 1999 (UIAF) · Superintendencia Financiera de Colombia</div>
+      </div>
+    </div>
+
+    <!-- VISA -->
+    <div class="compliance-block reveal delay-1">
+      <div class="compliance-block-tag" data-i18n="comp-visa-tag">Investment Visa · Legal Team</div>
+      <div class="compliance-block-t" data-i18n="comp-visa-t">A dedicated group of investment visa lawyers — working exclusively for you, without intermediaries.</div>
+      <div class="compliance-block-d" data-i18n="comp-visa-d">AZURA works with a curated group of Colombian lawyers who specialize exclusively in foreign investment visas. They work directly for you — not as referrals, not as third parties, but as an integrated part of your AZURA experience. Your immigration data, financial records, and personal information are handled only within this closed, legally protected circle.</div>
+      <div class="compliance-points">
+        <div class="compliance-point"><div class="compliance-point-dot"></div><div class="compliance-point-text" data-i18n="comp-visa-1">Specialist immigration attorneys with exclusive focus on Colombia's Visa M (Migrante — Inversión) and Visa R (Residente) pathways for real estate investors.</div></div>
+        <div class="compliance-point"><div class="compliance-point-dot"></div><div class="compliance-point-text" data-i18n="comp-visa-2">No intermediaries between you and your legal team. Your data stays inside a single, confidential, professionally privileged relationship.</div></div>
+        <div class="compliance-point"><div class="compliance-point-dot"></div><div class="compliance-point-text" data-i18n="comp-visa-3">All filings submitted directly to Cancillería — Colombia's Foreign Affairs Ministry — under attorney-client privilege and full legal confidentiality.</div></div>
+        <div class="compliance-point"><div class="compliance-point-dot"></div><div class="compliance-point-text" data-i18n="comp-visa-4">After 5 years of legal residence, your path to permanent residency (Visa R) is already mapped — our legal team plans from day one.</div></div>
+      </div>
+      <div class="compliance-law">
+        <div class="compliance-law-text" data-i18n="comp-visa-law"><strong>Legal framework:</strong> Resolución 5477 de 2022 — Cancillería · Decreto 1067 de 2015 (Régimen Migratorio) · Attorney-client privilege under Colombian Ley 1123 de 2007</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- PROCESS -->
+<div id="process" class="process-bg">
+  <div class="eyebrow reveal" data-i18n="process-eyebrow">Our Approach</div>
+  <h2 class="section-h reveal delay-1" style="margin-top:4px;" data-i18n-html="process-h2">
+    <span class="dark">Five steps.</span>
+    <span class="muted"> Absolute clarity.</span>
+  </h2>
+  <div class="steps">
+    <div class="step reveal">
+      <div class="step-n">01</div>
+      <div class="step-t" data-i18n="step-1-t">Private Consultation</div>
+      <div class="step-d" data-i18n="step-1-d">We start by understanding your return goals — target yield, capital available, timeline. Everything we do from this point is built around those numbers.</div>
+    </div>
+    <div class="step reveal delay-1">
+      <div class="step-n">02</div>
+      <div class="step-t" data-i18n="step-2-t">Yield-Optimized Selection</div>
+      <div class="step-d" data-i18n="step-2-d">We filter our entire portfolio against your profit targets. Only developments with the strongest projected returns make it to your table.</div>
+    </div>
+    <div class="step reveal delay-2">
+      <div class="step-n">03</div>
+      <div class="step-t" data-i18n="step-3-t">Legal Due Diligence</div>
+      <div class="step-d" data-i18n="step-3-d">Every permit, title and contract verified before you commit. Protecting your investment from day one is how we protect your profit long-term.</div>
+    </div>
+    <div class="step reveal delay-3">
+      <div class="step-n">04</div>
+      <div class="step-t" data-i18n="step-4-t">Acquisition & Financing</div>
+      <div class="step-d" data-i18n="step-4-d">We structure the acquisition to minimize your cost of entry and maximize your upside — coordinating with developers and banking partners on your behalf.</div>
+    </div>
+    <div class="step reveal delay-4">
+      <div class="step-n">05</div>
+      <div class="step-t" data-i18n="step-5-t">Your Returns Begin</div>
+      <div class="step-d" data-i18n="step-5-d">Title in your name, investment legally secured, yield structure in place. From this moment, your capital is working at its full potential.</div>
+    </div>
+  </div>
+</div>
+
+<!-- PRIVACY & TRUST -->
+<div class="privacy-section">
+  <div class="privacy-top">
+    <div class="privacy-top-left">
+      <div class="eyebrow reveal" data-i18n="privacy-eyebrow">Your Security. Our Commitment.</div>
+      <h2 class="section-h reveal delay-1" data-i18n-html="privacy-h2">
+        <span class="dark">We protect your data</span><br>
+        <span class="muted">as fiercely as your capital.</span>
+      </h2>
+    </div>
+    <p class="privacy-top-right reveal delay-2" data-i18n="privacy-intro">Every investor who works with AZURA entrusts us with something more valuable than capital — their identity, their financial position, and their intentions. We treat that trust as an absolute responsibility. Your data is never shared, never sold, and never exposed. That is not a policy. It is a principle.</p>
+  </div>
+
+  <div class="privacy-grid">
+    <div class="privacy-card reveal">
+      <div class="privacy-icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      </div>
+      <div class="privacy-card-t" data-i18n="priv-1-t">Strict Confidentiality by Default</div>
+      <div class="privacy-card-d" data-i18n="priv-1-d">Every client relationship begins under full discretion. Your name, capital, and investment intentions are never disclosed to any third party — not developers, not banks, not partners — without your explicit consent.</div>
+    </div>
+    <div class="privacy-card reveal delay-1">
+      <div class="privacy-icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/></svg>
+      </div>
+      <div class="privacy-card-t" data-i18n="priv-2-t">NDA Before We Begin</div>
+      <div class="privacy-card-d" data-i18n="priv-2-d">Before any consultation, we sign a mutual non-disclosure agreement. Your financial details, investment goals and personal information are legally protected from the very first conversation.</div>
+    </div>
+    <div class="privacy-card reveal delay-2">
+      <div class="privacy-icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </div>
+      <div class="privacy-card-t" data-i18n="priv-3-t">Zero Data Sharing Policy</div>
+      <div class="privacy-card-d" data-i18n="priv-3-d">We do not sell, share, or commercialize client data under any circumstances. Your information exists solely to serve your investment — and disappears from our systems upon your request.</div>
+    </div>
+    <div class="privacy-card reveal">
+      <div class="privacy-icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      </div>
+      <div class="privacy-card-t" data-i18n="priv-4-t">Full Legal Traceability</div>
+      <div class="privacy-card-d" data-i18n="priv-4-d">Every transaction is notarized, documented, and traceable through Colombia's official legal framework. You will always have complete visibility of where your capital is and how it is structured.</div>
+    </div>
+    <div class="privacy-card reveal delay-1">
+      <div class="privacy-icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+      </div>
+      <div class="privacy-card-t" data-i18n="priv-5-t">Institutional-Grade Standards</div>
+      <div class="privacy-card-d" data-i18n="priv-5-d">Our data handling and client protection standards mirror those of the private banking institutions we partner with. Your experience with AZURA is held to the same bar as the world's most trusted financial services.</div>
+    </div>
+    <div class="privacy-card reveal delay-2">
+      <div class="privacy-icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      </div>
+      <div class="privacy-card-t" data-i18n="priv-6-t">Trust That Compounds</div>
+      <div class="privacy-card-d" data-i18n="priv-6-d">Our reputation is built on the confidence of repeat investors. The clients who return are the clients who felt safe. Protecting you is not a feature — it is the foundation on which every relationship with AZURA is built.</div>
+    </div>
+  </div>
+
+  <div class="legal-framework reveal">
+    <div class="legal-framework-label" data-i18n="legal-label">Legal & Regulatory Framework</div>
+    <div class="legal-pills">
+      <div class="legal-pill">
+        <div class="legal-pill-name">Ley 1581 de 2012</div>
+        <div class="legal-pill-desc" data-i18n="legal-1">Colombia's Personal Data Protection Law. Governs how personal information is collected, stored, and processed — establishing your rights as a data subject.</div>
+      </div>
+      <div class="legal-pill">
+        <div class="legal-pill-name">Decreto 1377 de 2013</div>
+        <div class="legal-pill-desc" data-i18n="legal-2">Regulatory framework that enforces Ley 1581. Requires explicit consent before any personal data is processed and mandates strict security protocols.</div>
+      </div>
+      <div class="legal-pill">
+        <div class="legal-pill-name">Ley 1266 de 2008</div>
+        <div class="legal-pill-desc" data-i18n="legal-3">Colombia's Financial Habeas Data Law. Specifically protects the financial information of individuals — including investment data, capital positions, and credit history.</div>
+      </div>
+      <div class="legal-pill">
+        <div class="legal-pill-name">SIC Compliant</div>
+        <div class="legal-pill-desc" data-i18n="legal-4">Supervised by the Superintendencia de Industria y Comercio — Colombia's official data protection authority — ensuring full institutional accountability.</div>
+      </div>
+      <div class="legal-pill">
+        <div class="legal-pill-name">GDPR Aligned</div>
+        <div class="legal-pill-desc" data-i18n="legal-5">Our practices align with the EU General Data Protection Regulation — the world's most rigorous data privacy standard — for the benefit of our international clients.</div>
+      </div>
+      <div class="legal-pill">
+        <div class="legal-pill-name">U.S. Investor Standards</div>
+        <div class="legal-pill-desc" data-i18n="legal-6">Transactions involving U.S. persons comply with federal AML/BSA requirements and align with SEC cross-border investor protection guidelines. All operations are structured to meet U.S. due diligence and financial transparency standards.</div>
+      </div>
+      <div class="legal-pill">
+        <div class="legal-pill-name">UAE & Dubai Framework</div>
+        <div class="legal-pill-desc" data-i18n="legal-7">For clients based in the UAE and GCC region, operations align with DIFC regulatory standards and Central Bank of UAE AML compliance protocols — ensuring complete cross-border legal traceability.</div>
+      </div>
+    </div>
+
+    <div class="legal-foreign-note reveal">
+      <span data-i18n="legal-foreign-note">* Clients of foreign origin are also protected by the laws of their country of residence. For this reason, AZURA maintains a strict due process and protocol in every transaction involving international investors — ensuring full legal traceability and compliance across all applicable jurisdictions.</span>
+    </div>
+  </div>
+
+  <div class="privacy-badge reveal">
+    <div class="privacy-badge-dot"></div>
+    <div class="privacy-badge-text" data-i18n="privacy-badge">All client data is handled under strict confidentiality protocols · Never shared · Never sold · Secured by Colombian legal framework</div>
+  </div>
+</div>
+
+<!-- TESTIMONIALS -->
+<div class="testimonials-section">
+  <div class="section-label reveal" data-i18n="test-eyebrow">Client Testimonials</div>
+  <h2 class="section-title reveal delay-1" data-i18n-html="test-h2">What our clients <span>say.</span></h2>
+  <div class="testimonials-grid">
+
+    <div class="testimonial-card reveal">
+      <div class="testimonial-stars">
+        <svg class="testimonial-star filled" viewBox="0 0 20 20"><path d="M10 1l2.39 4.84 5.34.78-3.86 3.76.91 5.32L10 13.27l-4.78 2.51.91-5.32L2.27 6.62l5.34-.78z"/></svg>
+        <svg class="testimonial-star filled" viewBox="0 0 20 20"><path d="M10 1l2.39 4.84 5.34.78-3.86 3.76.91 5.32L10 13.27l-4.78 2.51.91-5.32L2.27 6.62l5.34-.78z"/></svg>
+        <svg class="testimonial-star filled" viewBox="0 0 20 20"><path d="M10 1l2.39 4.84 5.34.78-3.86 3.76.91 5.32L10 13.27l-4.78 2.51.91-5.32L2.27 6.62l5.34-.78z"/></svg>
+        <svg class="testimonial-star filled" viewBox="0 0 20 20"><path d="M10 1l2.39 4.84 5.34.78-3.86 3.76.91 5.32L10 13.27l-4.78 2.51.91-5.32L2.27 6.62l5.34-.78z"/></svg>
+        <svg class="testimonial-star filled" viewBox="0 0 20 20"><path d="M10 1l2.39 4.84 5.34.78-3.86 3.76.91 5.32L10 13.27l-4.78 2.51.91-5.32L2.27 6.62l5.34-.78z"/></svg>
+      </div>
+      <p class="testimonial-quote" data-i18n="test-q1">"The team at AZURA guided us through every step with complete transparency. We closed on a stunning villa in Arroyo Grande in under six weeks — a seamless experience from first call to title deed."</p>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar">JM</div>
+        <div class="testimonial-name">James Moreau</div>
+        <div class="testimonial-dot"></div>
+        <div class="testimonial-role">Private Investor · Miami</div>
+      </div>
+    </div>
+
+    <div class="testimonial-card reveal delay-1">
+      <div class="testimonial-stars">
+        <svg class="testimonial-star filled" viewBox="0 0 20 20"><path d="M10 1l2.39 4.84 5.34.78-3.86 3.76.91 5.32L10 13.27l-4.78 2.51.91-5.32L2.27 6.62l5.34-.78z"/></svg>
+        <svg class="testimonial-star filled" viewBox="0 0 20 20"><path d="M10 1l2.39 4.84 5.34.78-3.86 3.76.91 5.32L10 13.27l-4.78 2.51.91-5.32L2.27 6.62l5.34-.78z"/></svg>
+        <svg class="testimonial-star filled" viewBox="0 0 20 20"><path d="M10 1l2.39 4.84 5.34.78-3.86 3.76.91 5.32L10 13.27l-4.78 2.51.91-5.32L2.27 6.62l5.34-.78z"/></svg>
+        <svg class="testimonial-star filled" viewBox="0 0 20 20"><path d="M10 1l2.39 4.84 5.34.78-3.86 3.76.91 5.32L10 13.27l-4.78 2.51.91-5.32L2.27 6.62l5.34-.78z"/></svg>
+        <svg class="testimonial-star filled" viewBox="0 0 20 20"><path d="M10 1l2.39 4.84 5.34.78-3.86 3.76.91 5.32L10 13.27l-4.78 2.51.91-5.32L2.27 6.62l5.34-.78z"/></svg>
+      </div>
+      <p class="testimonial-quote" data-i18n="test-q2">"What impressed me most was the direct access to developers — no agents, no markup. AZURA's private banking arrangements saved us a significant amount on financing. Truly unrivalled."</p>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar">SC</div>
+        <div class="testimonial-name">Sophie Cartwright</div>
+        <div class="testimonial-dot"></div>
+        <div class="testimonial-role">Portfolio Manager · London</div>
+      </div>
+    </div>
+
+    <div class="testimonial-card reveal delay-2">
+      <div class="testimonial-stars">
+        <svg class="testimonial-star filled" viewBox="0 0 20 20"><path d="M10 1l2.39 4.84 5.34.78-3.86 3.76.91 5.32L10 13.27l-4.78 2.51.91-5.32L2.27 6.62l5.34-.78z"/></svg>
+        <svg class="testimonial-star filled" viewBox="0 0 20 20"><path d="M10 1l2.39 4.84 5.34.78-3.86 3.76.91 5.32L10 13.27l-4.78 2.51.91-5.32L2.27 6.62l5.34-.78z"/></svg>
+        <svg class="testimonial-star filled" viewBox="0 0 20 20"><path d="M10 1l2.39 4.84 5.34.78-3.86 3.76.91 5.32L10 13.27l-4.78 2.51.91-5.32L2.27 6.62l5.34-.78z"/></svg>
+        <svg class="testimonial-star filled" viewBox="0 0 20 20"><path d="M10 1l2.39 4.84 5.34.78-3.86 3.76.91 5.32L10 13.27l-4.78 2.51.91-5.32L2.27 6.62l5.34-.78z"/></svg>
+        <svg class="testimonial-star filled" viewBox="0 0 20 20"><path d="M10 1l2.39 4.84 5.34.78-3.86 3.76.91 5.32L10 13.27l-4.78 2.51.91-5.32L2.27 6.62l5.34-.78z"/></svg>
+      </div>
+      <p class="testimonial-quote" data-i18n="test-q3">"Cartagena was always a dream for us. AZURA made it a reality — legally airtight, financially structured, and with a level of personal attention you simply don't find elsewhere."</p>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar">AR</div>
+        <div class="testimonial-name">Alejandro Ríos</div>
+        <div class="testimonial-dot"></div>
+        <div class="testimonial-role">Entrepreneur · Bogotá</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- DEVELOPER PARTNERSHIP -->
+<div class="dev-partner">
+  <div class="dev-partner-left">
+    <div class="dev-partner-tag" data-i18n="dev-tag">Developer Partnerships</div>
+    <h2 class="dev-partner-h" data-i18n-html="dev-h">
+      ¿Eres dueño de una<br><em>constructora de prestigio</em><br>en Colombia?
+    </h2>
+    <p class="dev-partner-sub" data-i18n="dev-sub">Organiza una reunión con nosotros. Evaluamos si tus proyectos califican para nuestra agencia de real estate e inversiones extranjeras — y conectamos tu desarrollo con un perfil de inversor internacional que ninguna plataforma local puede ofrecerte. Nuestro objetivo es asegurarnos de que todo el proceso sea impecable para que nuestros clientes no decidan invertir en tus propiedades una sola vez, sino fidelizarlos para próximas recompras. Garantizamos que esto tendrá un impacto importante en tus ganancias gracias a la posibilidad de recompra.</p>
+    <div class="dev-partner-btn" data-i18n="dev-btn">Agenda una reunión →</div>
+  </div>
+  <div class="dev-partner-right">
+    <div class="dev-criteria-label" data-i18n="dev-criteria-label">Lo que evaluamos en tu proyecto</div>
+    <div class="dev-criteria">
+      <div class="dev-criterion">
+        <div class="dev-criterion-n">01</div>
+        <div>
+          <div class="dev-criterion-t" data-i18n="dev-c1-t">Trayectoria y solidez jurídica</div>
+          <div class="dev-criterion-d" data-i18n="dev-c1-d">Constructoras con proyectos entregados, títulos limpios y cumplimiento normativo verificable ante la Superintendencia de Notariado.</div>
+        </div>
+      </div>
+      <div class="dev-criterion">
+        <div class="dev-criterion-n">02</div>
+        <div>
+          <div class="dev-criterion-t" data-i18n="dev-c2-t">Perfil de rendimiento del proyecto</div>
+          <div class="dev-criterion-d" data-i18n="dev-c2-d">Desarrollos con potencial de valorización y yield de renta atractivo para un perfil de inversor internacional de alto patrimonio.</div>
+        </div>
+      </div>
+      <div class="dev-criterion">
+        <div class="dev-criterion-n">03</div>
+        <div>
+          <div class="dev-criterion-t" data-i18n="dev-c3-t">Capacidad de estructuración financiera</div>
+          <div class="dev-criterion-d" data-i18n="dev-c3-d">Proyectos que permitan estructuras de adquisición flexibles — alineadas con los requisitos legales y bancarios del inversor extranjero.</div>
+        </div>
+      </div>
+      <div class="dev-criterion">
+        <div class="dev-criterion-n">04</div>
+        <div>
+          <div class="dev-criterion-t" data-i18n="dev-c4-t">Estándares de transparencia total</div>
+          <div class="dev-criterion-d" data-i18n="dev-c4-d">Toda constructora que se incorpore a nuestro portafolio debe operar bajo los mismos principios que exigimos a cada inversión: documentación impecable, cero ambigüedades.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="dev-mission reveal">
+    <div class="dev-mission-inner">
+      <div class="dev-mission-icon">◈</div>
+      <p class="dev-mission-text" data-i18n="dev-mission">Nuestro objetivo es que todas las partes obtengan las mejores ganancias. Nos aseguramos de que los inversionistas accedan a proyectos calificados a precios de planos — aún en construcción, con la mayor rentabilidad posible. Que las constructoras obtengan clientes de calidad y recurrentes. Y que juntos generemos alianzas sólidas e importantes entre inversores internacionales y el desarrollo inmobiliario colombiano.</p>
+    </div>
+    <div class="dev-mission-pillars">
+      <div class="dev-mission-pillar">
+        <div class="dev-mission-pillar-n" data-i18n="dev-mp1-n">Para el Inversionista</div>
+        <div class="dev-mission-pillar-d" data-i18n="dev-mp1-d">Proyectos calificados a precios de planos, máxima rentabilidad desde el día uno — antes de que el mercado los valore.</div>
+      </div>
+      <div class="dev-mission-sep"></div>
+      <div class="dev-mission-pillar">
+        <div class="dev-mission-pillar-n" data-i18n="dev-mp2-n">Para la Constructora</div>
+        <div class="dev-mission-pillar-d" data-i18n="dev-mp2-d">Clientes internacionales de alta calidad, recurrentes y fidelizados — que reinvierten proyecto tras proyecto.</div>
+      </div>
+      <div class="dev-mission-sep"></div>
+      <div class="dev-mission-pillar">
+        <div class="dev-mission-pillar-n" data-i18n="dev-mp3-n">Para Colombia</div>
+        <div class="dev-mission-pillar-d" data-i18n="dev-mp3-d">Alianzas estratégicas entre capital internacional y el sector inmobiliario colombiano — impulso real para el desarrollo del país.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta-section">
+  <div class="cta-logo reveal">
+    <img src="assets/logo-oficial.jpg" alt="AZURA">
+  </div>
+  <h2 class="cta-h reveal delay-1" data-i18n-html="cta-h2">
+    <span class="dark">Ready to maximize</span><br>
+    <span class="muted">your returns?</span>
+  </h2>
+  <p class="cta-sub reveal delay-2" data-i18n="cta-sub">We work with a carefully selected group of investors — and every mandate we take is approached with the same singular focus: extracting the maximum possible return from Cartagena's finest assets. One call is all it takes to begin.</p>
+  <div class="cta-btn reveal delay-3" data-i18n="cta-btn">Request a Private Consultation →</div>
+  <div class="cta-note reveal delay-4" data-i18n="cta-note">By appointment only · Strictly confidential</div>
+</div>
+
+<!-- APP STORE — COMING SOON -->
+<div class="app-section">
+  <!-- Left: text -->
+  <div class="app-content reveal">
+    <div class="app-eyebrow" data-i18n="app-eyebrow">AZURA Mobile</div>
+    <div class="app-tagline" data-i18n="app-tagline">Your portfolio,<br>in your pocket.</div>
+    <div class="app-sub" data-i18n="app-sub">Track investments, receive market updates and communicate directly with your advisor — from anywhere in the world.</div>
+    <div class="app-row">
+      <!-- App Store Badge -->
+      <div class="app-store-badge">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
+        </svg>
+        <div class="app-store-text">
+          <span class="sub">Download on the</span>
+          <span class="main">App Store</span>
+        </div>
+      </div>
+      <!-- Google Play -->
+      <div class="app-store-badge">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="#fff">
+          <path d="M3.18 23.76c.37.2.8.22 1.19.04l11.5-6.46-2.47-2.47-10.22 8.89zM.5 1.56C.19 1.93 0 2.44 0 3.08v17.84c0 .64.19 1.15.5 1.52l.08.07 9.99-9.99v-.23L.58 1.49.5 1.56zM20.33 10.23l-2.7-1.52-2.77 2.77 2.77 2.77 2.71-1.53c.77-.44.77-1.05-.01-1.49zM4.37.24L15.87 6.7l-2.47 2.47L3.18.28C3.57.1 4 .12 4.37.24z"/>
+        </svg>
+        <div class="app-store-text">
+          <span class="sub">Get it on</span>
+          <span class="main">Google Play</span>
+        </div>
+      </div>
+    </div>
+    <div class="coming-soon-badge">
+      <span class="pulse"></span>
+      <span data-i18n="app-soon">Coming Soon</span>
+    </div>
+  </div>
+
+  <!-- Right: phone mockup -->
+  <div class="app-phone-wrap reveal delay-1">
+    <div class="app-phone-glow"></div>
+    <div class="phone-frame">
+      <div class="phone-island"></div>
+      <div class="phone-screen">
+        <!-- Status bar -->
+        <div class="ps-status">
+          <span>9:41</span>
+          <div class="ps-status-right">
+            <svg width="13" height="10" viewBox="0 0 13 10" fill="white" opacity="0.7"><rect x="0" y="4" width="2" height="6" rx="1"/><rect x="3" y="2.5" width="2" height="7.5" rx="1"/><rect x="6" y="1" width="2" height="9" rx="1"/><rect x="9" y="0" width="2" height="10" rx="1"/><rect x="11.5" y="1" width="1.5" height="8" rx="0.5" opacity="0.3"/></svg>
+            <svg width="14" height="10" viewBox="0 0 14 10" fill="none" stroke="white" stroke-width="1.2" opacity="0.7"><path d="M7 2.5C8.5 1 10.5 0 12.5 0M7 2.5C5.5 1 3.5 0 1.5 0M7 2.5L7 2.5M9.5 5C8.5 4 7.8 3.5 7 3.5C6.2 3.5 5.5 4 4.5 5M11.8 2.8C10.2 1.4 8.7 0.7 7 0.7C5.3 0.7 3.8 1.4 2.2 2.8"/><circle cx="7" cy="8" r="1.2" fill="white" stroke="none"/></svg>
+            <svg width="22" height="11" viewBox="0 0 22 11" fill="none" opacity="0.7"><rect x="0.5" y="0.5" width="18" height="10" rx="2.5" stroke="white" stroke-width="1"/><rect x="1.5" y="1.5" width="14" height="8" rx="1.5" fill="white"/><path d="M19.5 3.5C20.3 3.5 21 4.2 21 5C21 5.8 20.3 6.5 19.5 6.5V3.5Z" fill="white" opacity="0.5"/></svg>
+          </div>
+        </div>
+        <!-- Top bar -->
+        <div class="ps-topbar">
+          <img src="assets/logo-oficial.jpg" alt="AZURA" class="phone-logo-img phone-logo-dark">
+          <div style="display:flex;gap:10px;align-items:center;">
+            <span class="ps-bell">🔔</span>
+            <div class="ps-avatar">JM</div>
+          </div>
+        </div>
+        <!-- Greeting -->
+        <div class="ps-greeting">
+          <div class="ps-ghi">Good morning,</div>
+          <div class="ps-gname">James Moreau.</div>
+        </div>
+        <!-- Portfolio card -->
+        <div class="ps-portfolio">
+          <div class="ps-port-label">Portfolio Value</div>
+          <div class="ps-port-val">$842,500</div>
+          <div class="ps-port-badge">↑ +18.4% this year</div>
+        </div>
+        <!-- Featured -->
+        <div class="ps-section-label">Featured Properties</div>
+        <div class="ps-cards">
+          <div class="ps-card">
+            <div class="ps-card-img" style="background-image:url('assets/hero-bg.png');background-position:center 20%;">
+              <span class="ps-card-img-tag">Lagoon Front</span>
+            </div>
+            <div class="ps-card-body">
+              <div class="ps-card-name">Mozambique Lagoons</div>
+              <div class="ps-card-zone">Arroyo Grande · Cartagena</div>
+              <div class="ps-card-price">From $180,000</div>
+              <div class="ps-card-yield">14–18% p.a. yield</div>
+            </div>
+          </div>
+          <div class="ps-card">
+            <div class="ps-card-img" style="background-image:url('https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=400&q=75');">
+              <span class="ps-card-img-tag">Ocean View</span>
+            </div>
+            <div class="ps-card-body">
+              <div class="ps-card-name">Barú Ocean Residences</div>
+              <div class="ps-card-zone">Isla Barú · Cartagena</div>
+              <div class="ps-card-price">From $220,000</div>
+              <div class="ps-card-yield">16–20% p.a. yield</div>
+            </div>
+          </div>
+          <div class="ps-card">
+            <div class="ps-card-img" style="background-image:url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=400&q=75');">
+              <span class="ps-card-img-tag">Historic District</span>
+            </div>
+            <div class="ps-card-body">
+              <div class="ps-card-name">Colonial Boutique Homes</div>
+              <div class="ps-card-zone">Centro Histórico · Cartagena</div>
+              <div class="ps-card-price">From $350,000</div>
+              <div class="ps-card-yield">12–15% p.a. yield</div>
+            </div>
+          </div>
+        </div>
+        <!-- Market Pulse mini chart -->
+        <div class="ps-chart-wrap">
+          <div class="ps-chart-label">Market Pulse · Cartagena</div>
+          <div class="ps-chart-bars">
+            <div class="ps-bar" style="height:45%"></div>
+            <div class="ps-bar" style="height:55%"></div>
+            <div class="ps-bar" style="height:50%"></div>
+            <div class="ps-bar" style="height:70%"></div>
+            <div class="ps-bar" style="height:65%"></div>
+            <div class="ps-bar hi" style="height:90%"></div>
+            <div class="ps-bar hi" style="height:100%"></div>
+          </div>
+        </div>
+        <!-- Bottom nav -->
+        <div class="ps-nav">
+          <div class="ps-nav-item active">
+            <span class="ps-nav-icon">⌂</span>
+            <span>Home</span>
+          </div>
+          <div class="ps-nav-item">
+            <span class="ps-nav-icon">⊞</span>
+            <span>Explore</span>
+          </div>
+          <div class="ps-nav-item">
+            <span class="ps-nav-icon">◎</span>
+            <span>Portfolio</span>
+          </div>
+          <div class="ps-nav-item">
+            <span class="ps-nav-icon">✉</span>
+            <span>Advisor</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="footer-logo"><img src="assets/logo-oficial.jpg" alt="AZURA"></div>
+  <div class="footer-links">
+    <a href="#" data-i18n="footer-privacy">Privacy Policy</a>
+    <a href="#" data-i18n="footer-data">Data Protection</a>
+    <a href="#" data-i18n="footer-legal-link">Legal Notice</a>
+    <a href="#" data-i18n="footer-contact">Contact</a>
+  </div>
+  <div class="footer-legal" data-i18n="footer-legal">© 2026 AZURA Real Estate · Cartagena de Indias, Colombia</div>
+</div>
+
+<script>
+// NAV scroll effect
+window.addEventListener('scroll', () => {
+  document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 20);
+});
+
+// Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); }
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => observer.observe(el));
+
+// Drone video parallax on value section
+(function(){
+  var sec = document.querySelector('.value-section');
+  var vid = document.getElementById('valueBg');
+  if(!sec || !vid) return;
+  function update(){
+    var rect = sec.getBoundingClientRect();
+    var progress = (-rect.top) / (rect.height + window.innerHeight);
+    var shift = progress * (sec.offsetHeight * 0.4);
+    vid.style.transform = 'translateY(' + shift + 'px)';
+  }
+  window.addEventListener('scroll', update, {passive:true});
+  update();
+})();
+
+
+
+// Laptop: drone video → Ken Burns transition
+(function(){
+  var vid = document.getElementById('laptopDrone');
+  var display = document.getElementById('laptopDisplay');
+  if(!vid || !display) return;
+  function startSlideshow(){
+    var b = document.createElement('div');
+    b.className = 'laptop-blackout';
+    display.appendChild(b);
+    vid.classList.add('fade-out');
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ b.classList.add('in'); }); });
+    setTimeout(function(){
+      display.classList.add('playing');
+      b.classList.remove('in'); b.classList.add('out');
+      setTimeout(function(){ vid.style.display='none'; b.remove(); }, 3000);
+    }, 1300);
+  }
+  var triggered = false;
+  function once(){ if(!triggered){ triggered=true; startSlideshow(); } }
+  vid.addEventListener('ended', once);
+  vid.addEventListener('error', function(){ setTimeout(once, 300); });
+  var p = vid.play();
+  if(p && p.catch) p.catch(function(){ setTimeout(once, 300); });
+  setTimeout(once, 5000);
+})();
+
+// ── LANGUAGE TOGGLE ──────────────────────────────────
+(function(){
+  var lang = 'en';
+  var T = {
+    en: {
+      'nav-projects':'Projects','nav-process':'Our Process','nav-why':'Why Cartagena','nav-about':'About','nav-cta':'Private Consultation →',
+      'hero-badge':'Exclusive Real Estate · Cartagena de Indias',
+      'hero-h1':'<span class="light">Where capital</span><br><span class="light">meets its</span><br><span class="dim">finest return.</span>',
+      'hero-sub':'We obsess over one thing: maximizing the return on your capital. Private access to Cartagena\'s most coveted developments — sourced directly, structured precisely, and built to deliver the highest possible yield.',
+      'hero-btn1':'Explore Opportunities →','hero-btn2':'How We Work','hero-scroll':'Scroll',
+      'stat-1':'Higher ROI than US & European markets','stat-2':'Zero intermediaries — maximum profit for you','stat-3':'Every acquisition legally protected & documented','stat-4':'Specialists focused solely on your returns',
+      'trust-label':'Banking Partners',
+      'value-eyebrow':'The Investment Case',
+      'value-h2':'<span class="dark">Exceptional assets.</span><br><span class="muted">Unrivalled returns.</span>',
+      'pillar-1-t':'Direct from Developers','pillar-1-d':'By going straight to the source, we eliminate every unnecessary cost between you and your asset — so a greater share of your capital works directly toward your profit.',
+      'pillar-2-t':'100% Transparent & Legal','pillar-2-d':'A protected investment is a profitable one. Every acquisition is legally airtight — so your returns are never at risk from documentation gaps or legal uncertainty.',
+      'pillar-3-t':'Private Banking Access','pillar-3-d':'Lower cost of financing means higher net returns. Our exclusive banking arrangements give you access to privileged terms that significantly improve your overall yield.',
+      'pillar-4-t':'Return-Focused, Always','pillar-4-d':'Every recommendation we make — every property, structure, and timeline — is evaluated through one lens: does this maximize your profit? That is our only mandate.',
+      'manifesto-q':'<span class="light">We don\'t just place</span><br><span class="light">your capital.</span><br><span class="dim">We make it work harder.</span>',
+      'manifesto-attr':'— AZURA · Cartagena de Indias',
+      'projects-eyebrow':'Current Portfolio','projects-h2':'<span class="dark">Curated developments.</span><br><span class="muted">Exceptional yields.</span>','projects-link':'View full portfolio →',
+      'founders-eyebrow':'The Team Behind AZURA','founders-h2':'<span class="dark">Meet the founders.</span>',
+      'banks-label':'Developer & Institutional Partners',
+      'process-eyebrow':'Our Approach','process-h2':'<span class="dark">Five steps.</span><span class="muted"> Maximum return.</span>',
+      'step-1-t':'Private Consultation','step-1-d':'We start by understanding your return goals — target yield, capital available, timeline. Everything we do from this point is built around those numbers.',
+      'step-2-t':'Yield-Optimized Selection','step-2-d':'We filter our entire portfolio against your profit targets. Only developments with the strongest projected returns make it to your table.',
+      'step-3-t':'Legal Due Diligence','step-3-d':'Every permit, title and contract verified before you commit. Protecting your investment from day one is how we protect your profit long-term.',
+      'step-4-t':'Acquisition & Financing','step-4-d':'We structure the acquisition to minimize your cost of entry and maximize your upside — coordinating with developers and banking partners on your behalf.',
+      'step-5-t':'Your Returns Begin','step-5-d':'Title in your name, investment legally secured, yield structure in place. From this moment, your capital is working at its full potential.',
+      'test-eyebrow':'Client Testimonials','test-h2':'What our clients <span>say.</span>',
+      'test-q1':'"The team at AZURA guided us through every step with complete transparency. We closed on a stunning villa in Arroyo Grande in under six weeks — and the projected returns exceeded our expectations."',
+      'test-q2':'"AZURA\'s approach is unlike anything I\'ve seen. Direct developer access, privileged banking terms, and a team that genuinely cares about making your investment perform. The returns speak for themselves."',
+      'test-q3':'"What sets AZURA apart is their obsession with your profit. They don\'t just find you a property — they engineer a position designed to deliver maximum yield. Cartagena was the right move, and AZURA made it happen."',
+      'cta-h2':'<span class="dark">Ready to maximize</span><br><span class="muted">your returns?</span>',
+      'cta-sub':'We work with a carefully selected group of investors — and every mandate we take is approached with the same singular focus: extracting the maximum possible return from Cartagena\'s finest assets. One call is all it takes to begin.',
+      'cta-btn':'Request a Private Consultation →','cta-note':'By appointment only · Strictly confidential',
+      'app-eyebrow':'AZURA Mobile','app-tagline':'Your portfolio, in your pocket.','app-sub':'Track investments, receive market updates and communicate directly with your advisor — from anywhere in the world.','app-soon':'Coming Soon',
+      'footer-privacy':'Privacy Policy','footer-data':'Data Protection','footer-legal-link':'Legal Notice','footer-contact':'Contact','footer-legal':'© 2026 AZURA Real Estate · Cartagena de Indias, Colombia',
+      'privacy-eyebrow':'Your Security. Our Commitment.',
+      'privacy-h2':'<span class="dark">We protect your data</span><br><span class="muted">as fiercely as your capital.</span>',
+      'privacy-intro':'Every investor who works with AZURA entrusts us with something more valuable than capital — their identity, their financial position, and their intentions. We treat that trust as an absolute responsibility. Your data is never shared, never sold, and never exposed. That is not a policy. It is a principle.',
+      'priv-1-t':'Strict Confidentiality by Default','priv-1-d':'Every client relationship begins under full discretion. Your name, capital, and investment intentions are never disclosed to any third party — not developers, not banks, not partners — without your explicit consent.',
+      'priv-2-t':'NDA Before We Begin','priv-2-d':'Before any consultation, we sign a mutual non-disclosure agreement. Your financial details, investment goals and personal information are legally protected from the very first conversation.',
+      'priv-3-t':'Zero Data Sharing Policy','priv-3-d':'We do not sell, share, or commercialize client data under any circumstances. Your information exists solely to serve your investment — and disappears from our systems upon your request.',
+      'priv-4-t':'Full Legal Traceability','priv-4-d':'Every transaction is notarized, documented, and traceable through Colombia\'s official legal framework. You will always have complete visibility of where your capital is and how it is structured.',
+      'priv-5-t':'Institutional-Grade Standards','priv-5-d':'Our data handling and client protection standards mirror those of the private banking institutions we partner with. Your experience with AZURA is held to the same bar as the world\'s most trusted financial services.',
+      'priv-6-t':'Trust That Compounds','priv-6-d':'Our reputation is built on the confidence of repeat investors. The clients who return are the clients who felt safe. Protecting you is not a feature — it is the foundation on which every relationship with AZURA is built.',
+      'privacy-badge':'All client data is handled under strict confidentiality protocols · Never shared · Never sold · Secured by Colombian legal framework',
+      'acc-eyebrow':'For International Investors',
+      'acc-h2':'<span class="dark">We walk with you</span><br><span class="muted">every step of the way.</span>',
+      'acc-sub':'From the moment you first contact us to the day you visit the property in person — we are by your side. You are never alone in this process. Our team is available, bilingual, and fully dedicated to making your experience as a foreign investor seamless, personal, and completely worry-free.',
+      'acc-btn':'Begin Your Journey →',
+      'acc-s1-t':'First contact — we listen first','acc-s1-d':'Your first conversation with AZURA is about you — your goals, your concerns, your expectations. No pitch, no pressure. Just listening.',
+      'acc-s2-t':'You meet the team directly','acc-s2-d':'If you wish, you can meet us in person — in Cartagena or virtually. You will always know who is handling your investment and have direct access to them at every stage.',
+      'acc-s3-t':'We accompany you to the property','acc-s3-d':'When you\'re ready to visit, we coordinate everything — transfers, site tour, developer meetings — and we are physically present with you throughout.',
+      'acc-s4-t':'With you until the title is yours','acc-s4-d':'Our relationship doesn\'t end at closing. We remain your point of contact for post-acquisition support, rental management, and any question that arises — long after the deal is done.',
+      'dev-tag':'Developer Partnerships',
+      'dev-h':'Do you own a prestigious<br><em>construction company</em><br>in Colombia?',
+      'dev-sub':'Schedule a meeting with us. We evaluate whether your projects qualify for our real estate and foreign investment agency — and connect your development with an international investor profile no local platform can match. Our goal is to ensure the entire process is seamless, so our clients don\'t invest in your properties just once — but become loyal repeat buyers. We guarantee this will have a significant impact on your earnings through the power of client retention and repeat acquisition.',
+      'dev-btn':'Schedule a Meeting →',
+      'dev-criteria-label':'What we evaluate in your project',
+      'dev-c1-t':'Track record & legal standing','dev-c1-d':'Developers with completed projects, clean titles, and verifiable regulatory compliance before the Superintendencia de Notariado.',
+      'dev-c2-t':'Project return profile','dev-c2-d':'Developments with strong appreciation potential and rental yield attractive to a high-net-worth international investor profile.',
+      'dev-c3-t':'Financial structuring capacity','dev-c3-d':'Projects that allow flexible acquisition structures — aligned with the legal and banking requirements of foreign investors.',
+      'dev-c4-t':'Full transparency standards','dev-c4-d':'Every developer incorporated into our portfolio must operate under the same principles we demand of every investment: impeccable documentation, zero ambiguity.',
+      'dev-mission':'Our goal is for every party to achieve the best possible returns. We ensure investors access qualified projects at pre-construction prices — still being built, with maximum profitability from day one. That developers secure high-quality, recurring international clients. And that together we build strong alliances between global capital and Colombia\'s real estate sector.',
+      'dev-mp1-n':'For the Investor','dev-mp1-d':'Qualified projects at pre-construction prices — maximum return from day one, before the market catches up.',
+      'dev-mp2-n':'For the Developer','dev-mp2-d':'High-quality international clients, loyal and recurring — who reinvest project after project.',
+      'dev-mp3-n':'For Colombia','dev-mp3-d':'Strategic alliances between international capital and the Colombian real estate sector — real momentum for the country\'s development.',
+      'comp-eyebrow':'Banking & Visa · Full Compliance',
+      'comp-h2':'<span class="dark">Everything by the book.</span><br><span class="muted">Without exception.</span>',
+      'comp-intro':'We do not operate in grey areas. Every banking relationship, every financing structure, and every visa pathway we support is handled through Colombia\'s official institutional channels — fully documented, fully legal, and fully transparent.',
+      'comp-bank-tag':'Direct Banking Alliance','comp-bank-t':'Direct access to Colombia\'s top banks — with zero intermediaries, so your financial data never leaves the right hands.',
+      'comp-bank-d':'AZURA holds direct institutional alliances with Colombia\'s leading regulated banks. There is no broker, no middleman, and no third party standing between you and your financing. Your financial information is shared only with the bank — and only what is legally required. Nothing more.',
+      'comp-bank-1':'Direct alliances with Bancolombia, Davivienda, BBVA, Scotiabank and Banco de Bogotá — negotiated at institutional level, not through brokers.',
+      'comp-bank-2':'Your financial profile is presented directly to the bank\'s private wealth division — ensuring confidentiality and the most favourable terms available.',
+      'comp-bank-3':'Every credit structure, mortgage, and payment schedule is formally notarized — leaving a clean, unambiguous legal trail that protects you at every stage.',
+      'comp-bank-4':'Full SARLAFT compliance — Colombia\'s official anti-money laundering system — so your investment is legally unimpeachable from day one.',
+      'comp-bank-law':'<strong>Legal framework:</strong> Decreto 663 de 1993 (Estatuto Orgánico del Sistema Financiero) · Ley 526 de 1999 (UIAF) · Superintendencia Financiera de Colombia',
+      'comp-visa-tag':'Investment Visa · Legal Team','comp-visa-t':'A dedicated group of investment visa lawyers — working exclusively for you, without intermediaries.',
+      'comp-visa-d':'AZURA works with a curated group of Colombian lawyers who specialize exclusively in foreign investment visas. They work directly for you — not as referrals, not as third parties, but as an integrated part of your AZURA experience. Your immigration data, financial records, and personal information are handled only within this closed, legally protected circle.',
+      'comp-visa-1':'Specialist immigration attorneys with exclusive focus on Colombia\'s Visa M (Migrante — Inversión) and Visa R (Residente) pathways for real estate investors.',
+      'comp-visa-2':'No intermediaries between you and your legal team. Your data stays inside a single, confidential, professionally privileged relationship.',
+      'comp-visa-3':'All filings submitted directly to Cancillería — Colombia\'s Foreign Affairs Ministry — under attorney-client privilege and full legal confidentiality.',
+      'comp-visa-4':'After 5 years of legal residence, your path to permanent residency (Visa R) is already mapped — our legal team plans from day one.',
+      'comp-visa-law':'<strong>Legal framework:</strong> Resolución 5477 de 2022 — Cancillería · Decreto 1067 de 2015 (Régimen Migratorio) · Attorney-client privilege under Colombian Ley 1123 de 2007',
+      'ret-eyebrow':'Returns by the Numbers','ret-h2':'<span class="dark">Real figures.</span><span class="muted"> Real results.</span>',
+      'ret-sub':'These are not projections built on optimism. They are grounded in Cartagena\'s verified market history, actual transaction data, and the structural advantages only AZURA can unlock.',
+      'kpi-1':'Average pre-sale appreciation by delivery date in Cartagena\'s luxury corridor (2019–2024)',
+      'kpi-2':'Gross annual rental yield — luxury short-term rentals driven by Cartagena\'s 1.2M+ annual international visitors',
+      'kpi-3':'Lower entry price vs comparable Miami or Cancún luxury properties — with equal or higher yield potential',
+      'kpi-4':'Average ROI multiple vs equivalent US or European real estate over a 5-year holding period',
+      'case-label':'Sample Investment Scenario','case-title':'Mozambique Lagoons — Arroyo Grande',
+      'case-sub':'Pre-sale acquisition, 3-year horizon. Based on verified comparable transactions in the same corridor.',
+      'crow-1':'Initial investment (pre-sale)','crow-2':'Estimated value at delivery (yr 3)','crow-3':'Annual rental income (post-delivery)','crow-4':'3-year total return (capital gain + rental)','crow-5':'Effective 3-year ROI',
+      'case-disc':'Figures based on historical market data and comparable transactions. Past performance does not guarantee future results. Projections are illustrative.',
+      'compare-label':'Market Comparison — Annual Yield','compare-title':'Why Cartagena outperforms','compare-sub':'Average gross rental yield across comparable luxury residential markets.',
+      'legal-label':'Legal & Regulatory Framework',
+      'legal-1':'Colombia\'s Personal Data Protection Law. Governs how personal information is collected, stored, and processed — establishing your rights as a data subject.',
+      'legal-2':'Regulatory framework that enforces Ley 1581. Requires explicit consent before any personal data is processed and mandates strict security protocols.',
+      'legal-3':'Colombia\'s Financial Habeas Data Law. Specifically protects the financial information of individuals — including investment data, capital positions, and credit history.',
+      'legal-4':'Supervised by the Superintendencia de Industria y Comercio — Colombia\'s official data protection authority — ensuring full institutional accountability.',
+      'legal-5':'Our practices align with the EU General Data Protection Regulation — the world\'s most rigorous data privacy standard — for the benefit of our international clients.',
+      'legal-6':'Transactions involving U.S. persons comply with federal AML/BSA requirements and align with SEC cross-border investor protection guidelines. All operations are structured to meet U.S. due diligence and financial transparency standards.',
+      'legal-7':'For clients based in the UAE and GCC region, operations align with DIFC regulatory standards and Central Bank of UAE AML compliance protocols — ensuring complete cross-border legal traceability.',
+      'legal-foreign-note':'* Clients of foreign origin are also protected by the laws of their country of residence. For this reason, AZURA maintains a strict due process and protocol in every transaction involving international investors — ensuring full legal traceability and compliance across all applicable jurisdictions.'
+    },
+    es: {
+      'nav-projects':'Proyectos','nav-process':'Nuestro Proceso','nav-why':'Por qué Cartagena','nav-about':'Nosotros','nav-cta':'Consulta Privada →',
+      'hero-badge':'Inmobiliaria Exclusiva · Cartagena de Indias',
+      'hero-h1':'<span class="light">Donde el capital</span><br><span class="light">encuentra su</span><br><span class="dim">mejor retorno.</span>',
+      'hero-sub':'Nos obsesionamos con una sola cosa: maximizar el retorno de tu capital. Acceso privado a los desarrollos más exclusivos de Cartagena — obtenidos directamente, estructurados con precisión, y diseñados para generar el mayor rendimiento posible.',
+      'hero-btn1':'Ver Oportunidades →','hero-btn2':'Cómo Trabajamos','hero-scroll':'Desplaza',
+      'stat-1':'Mayor ROI que mercados de EE.UU. y Europa','stat-2':'Cero intermediarios — máximo beneficio para ti','stat-3':'Cada adquisición legalmente protegida y documentada','stat-4':'Especialistas enfocados únicamente en tus retornos',
+      'trust-label':'Socios Bancarios',
+      'value-eyebrow':'El Caso de Inversión',
+      'value-h2':'<span class="dark">Activos excepcionales.</span><br><span class="muted">Retornos inigualables.</span>',
+      'pillar-1-t':'Directo del Constructor','pillar-1-d':'Al ir directo a la fuente, eliminamos cada costo innecesario entre tú y tu activo — para que una mayor parte de tu capital trabaje directamente hacia tu beneficio.',
+      'pillar-2-t':'100% Transparente y Legal','pillar-2-d':'Una inversión protegida es una inversión rentable. Cada adquisición es jurídicamente sólida — para que tus retornos nunca estén en riesgo por vacíos legales o documentales.',
+      'pillar-3-t':'Acceso a Banca Privada','pillar-3-d':'Un menor costo de financiamiento significa mayores retornos netos. Nuestros acuerdos bancarios exclusivos te dan acceso a condiciones privilegiadas que mejoran significativamente tu rendimiento total.',
+      'pillar-4-t':'Enfocados en tu Retorno, Siempre','pillar-4-d':'Cada recomendación que hacemos — cada propiedad, estructura y cronograma — se evalúa con un solo criterio: ¿maximiza tu beneficio? Ese es nuestro único mandato.',
+      'manifesto-q':'<span class="light">No solo colocamos</span><br><span class="light">tu capital.</span><br><span class="dim">Lo hacemos trabajar más.</span>',
+      'manifesto-attr':'— AZURA · Cartagena de Indias',
+      'projects-eyebrow':'Portafolio Actual','projects-h2':'<span class="dark">Desarrollos seleccionados.</span><br><span class="muted">Rendimientos excepcionales.</span>','projects-link':'Ver portafolio completo →',
+      'founders-eyebrow':'El Equipo Detrás de AZURA','founders-h2':'<span class="dark">Conoce a los fundadores.</span>',
+      'banks-label':'Socios Constructores e Institucionales',
+      'process-eyebrow':'Nuestro Enfoque','process-h2':'<span class="dark">Cinco pasos.</span><span class="muted"> Máximo retorno.</span>',
+      'step-1-t':'Consulta Privada','step-1-d':'Comenzamos entendiendo tus metas de retorno — rendimiento objetivo, capital disponible, cronograma. Todo lo que hacemos desde este punto se construye alrededor de esos números.',
+      'step-2-t':'Selección Optimizada para el Rendimiento','step-2-d':'Filtramos todo nuestro portafolio según tus metas de rentabilidad. Solo los desarrollos con los mayores retornos proyectados llegan a tu mesa.',
+      'step-3-t':'Debida Diligencia Legal','step-3-d':'Cada permiso, título y contrato verificado antes de que te comprometas. Proteger tu inversión desde el primer día es cómo protegemos tu beneficio a largo plazo.',
+      'step-4-t':'Adquisición y Financiamiento','step-4-d':'Estructuramos la adquisición para minimizar tu costo de entrada y maximizar tu ganancia — coordinando con constructores y socios bancarios en tu nombre.',
+      'step-5-t':'Tus Retornos Comienzan','step-5-d':'Título a tu nombre, inversión legalmente asegurada, estructura de rendimiento en marcha. Desde este momento, tu capital trabaja a su máximo potencial.',
+      'test-eyebrow':'Testimonios de Clientes','test-h2':'Lo que dicen nuestros <span>clientes.</span>',
+      'test-q1':'"El equipo de AZURA nos guió en cada paso con total transparencia. Cerramos una villa en Arroyo Grande en menos de seis semanas — y los retornos proyectados superaron nuestras expectativas."',
+      'test-q2':'"El enfoque de AZURA es diferente a todo lo que he visto. Acceso directo al constructor, condiciones bancarias privilegiadas, y un equipo que realmente se preocupa por que tu inversión rinda. Los resultados hablan por sí solos."',
+      'test-q3':'"Lo que distingue a AZURA es su obsesión con tu beneficio. No solo te encuentran una propiedad — diseñan una posición para generar el máximo rendimiento. Cartagena fue la decisión correcta, y AZURA lo hizo posible."',
+      'cta-h2':'<span class="dark">Tu próxima mejor inversión</span><br><span class="muted">empieza con una llamada.</span>',
+      'cta-sub':'Trabajamos con un grupo cuidadosamente seleccionado de inversores. Si estás listo para poner tu capital a trabajar en uno de los mercados de lujo de más rápido crecimiento en Sudamérica — aquí es donde comienza.',
+      'cta-btn':'Solicitar una Consulta Privada →','cta-note':'Solo con cita previa · Estrictamente confidencial',
+      'app-eyebrow':'AZURA Mobile','app-tagline':'Tu portafolio, en tu bolsillo.','app-sub':'Rastrea inversiones, recibe actualizaciones del mercado y comunícate directamente con tu asesor — desde cualquier parte del mundo.','app-soon':'Próximamente',
+      'footer-privacy':'Política de Privacidad','footer-data':'Protección de Datos','footer-legal-link':'Aviso Legal','footer-contact':'Contacto','footer-legal':'© 2026 AZURA Real Estate · Cartagena de Indias, Colombia',
+      'privacy-eyebrow':'Tu Seguridad. Nuestro Compromiso.',
+      'privacy-h2':'<span class="dark">Protegemos tus datos</span><br><span class="muted">con la misma fuerza que tu capital.</span>',
+      'privacy-intro':'Cada inversor que trabaja con AZURA nos confía algo más valioso que el capital — su identidad, su posición financiera y sus intenciones. Tratamos esa confianza como una responsabilidad absoluta. Tus datos nunca se comparten, nunca se venden y nunca se exponen. Eso no es una política. Es un principio.',
+      'priv-1-t':'Confidencialidad Estricta por Defecto','priv-1-d':'Cada relación con el cliente comienza bajo total discreción. Tu nombre, capital e intenciones de inversión nunca se revelan a terceros — ni constructores, ni bancos, ni socios — sin tu consentimiento explícito.',
+      'priv-2-t':'NDA Antes de Comenzar','priv-2-d':'Antes de cualquier consulta, firmamos un acuerdo mutuo de confidencialidad. Tus detalles financieros, objetivos de inversión e información personal están legalmente protegidos desde la primera conversación.',
+      'priv-3-t':'Política de Cero Datos Compartidos','priv-3-d':'No vendemos, compartimos ni comercializamos datos de clientes bajo ninguna circunstancia. Tu información existe únicamente para servir tu inversión — y desaparece de nuestros sistemas a tu solicitud.',
+      'priv-4-t':'Trazabilidad Legal Completa','priv-4-d':'Cada transacción es notariada, documentada y trazable a través del marco legal oficial de Colombia. Siempre tendrás visibilidad completa de dónde está tu capital y cómo está estructurado.',
+      'priv-5-t':'Estándares de Nivel Institucional','priv-5-d':'Nuestros estándares de manejo de datos y protección al cliente reflejan los de las instituciones de banca privada con las que trabajamos. Tu experiencia con AZURA se rige por el mismo estándar que los servicios financieros más confiables del mundo.',
+      'priv-6-t':'Confianza que se Acumula','priv-6-d':'Nuestra reputación se construye sobre la confianza de inversores que regresan. Los clientes que vuelven son los clientes que se sintieron seguros. Protegerte no es una característica — es el fundamento sobre el cual se construye cada relación con AZURA.',
+      'privacy-badge':'Todos los datos de clientes se manejan bajo estrictos protocolos de confidencialidad · Nunca compartidos · Nunca vendidos · Protegidos por el marco legal colombiano',
+      'acc-eyebrow':'Para Inversores Internacionales',
+      'acc-h2':'<span class="dark">Te acompañamos de la mano</span><br><span class="muted">desde el momento uno.</span>',
+      'acc-sub':'Desde el instante en que nos contactas hasta el día en que visitas la propiedad en persona — estamos a tu lado. Nunca estarás solo en este proceso. Nuestro equipo está disponible, bilingüe y completamente dedicado a que tu experiencia como inversor extranjero sea fluida, personal y sin preocupaciones.',
+      'acc-btn':'Comienza tu Camino →',
+      'acc-s1-t':'Primer contacto — primero escuchamos','acc-s1-d':'Tu primera conversación con AZURA es sobre ti — tus objetivos, tus inquietudes, tus expectativas. Sin discurso de ventas, sin presión. Solo escucha.',
+      'acc-s2-t':'Conoces al equipo directamente','acc-s2-d':'Si lo deseas, puedes conocernos en persona — en Cartagena o virtualmente. Siempre sabrás quién gestiona tu inversión y tendrás acceso directo a ellos en cada etapa.',
+      'acc-s3-t':'Te acompañamos a la propiedad','acc-s3-d':'Cuando estés listo para visitar, coordinamos todo — traslados, recorrido por el proyecto, reuniones con el constructor — y estamos físicamente presentes contigo durante todo el proceso.',
+      'acc-s4-t':'Contigo hasta que el título es tuyo','acc-s4-d':'Nuestra relación no termina en el cierre. Seguimos siendo tu punto de contacto para soporte post-adquisición, gestión de arrendamiento y cualquier consulta que surja — mucho después de cerrar el trato.',
+      'dev-tag':'Alianzas con Constructoras',
+      'dev-h':'¿Eres dueño de una<br><em>constructora de prestigio</em><br>en Colombia?',
+      'dev-sub':'Organiza una reunión con nosotros. Evaluamos si tus proyectos califican para nuestra agencia de real estate e inversiones extranjeras — y conectamos tu desarrollo con un perfil de inversor internacional que ninguna plataforma local puede ofrecerte. Nuestro objetivo es asegurarnos de que todo el proceso sea impecable para que nuestros clientes no decidan invertir en tus propiedades una sola vez, sino fidelizarlos para próximas recompras. Garantizamos que esto tendrá un impacto importante en tus ganancias gracias a la posibilidad de recompra.',
+      'dev-btn':'Agenda una reunión →',
+      'dev-criteria-label':'Lo que evaluamos en tu proyecto',
+      'dev-c1-t':'Trayectoria y solidez jurídica','dev-c1-d':'Constructoras con proyectos entregados, títulos limpios y cumplimiento normativo verificable ante la Superintendencia de Notariado.',
+      'dev-c2-t':'Perfil de rendimiento del proyecto','dev-c2-d':'Desarrollos con potencial de valorización y yield de renta atractivo para un perfil de inversor internacional de alto patrimonio.',
+      'dev-c3-t':'Capacidad de estructuración financiera','dev-c3-d':'Proyectos que permitan estructuras de adquisición flexibles — alineadas con los requisitos legales y bancarios del inversor extranjero.',
+      'dev-c4-t':'Estándares de transparencia total','dev-c4-d':'Toda constructora que se incorpore a nuestro portafolio debe operar bajo los mismos principios que exigimos a cada inversión: documentación impecable, cero ambigüedades.',
+      'dev-mission':'Nuestro objetivo es que todas las partes obtengan las mejores ganancias. Nos aseguramos de que los inversionistas accedan a proyectos calificados a precios de planos — aún en construcción, con la mayor rentabilidad posible. Que las constructoras obtengan clientes internacionales de calidad y recurrentes. Y que juntos generemos alianzas sólidas e importantes entre inversores internacionales y el desarrollo inmobiliario colombiano.',
+      'dev-mp1-n':'Para el Inversionista','dev-mp1-d':'Proyectos calificados a precios de planos — máxima rentabilidad desde el día uno, antes de que el mercado los valore.',
+      'dev-mp2-n':'Para la Constructora','dev-mp2-d':'Clientes internacionales de alta calidad, recurrentes y fidelizados — que reinvierten proyecto tras proyecto.',
+      'dev-mp3-n':'Para Colombia','dev-mp3-d':'Alianzas estratégicas entre capital internacional y el sector inmobiliario colombiano — impulso real para el desarrollo del país.',
+      'comp-eyebrow':'Banca y Visa · Cumplimiento Total',
+      'comp-h2':'<span class="dark">Todo al pie de la ley.</span><br><span class="muted">Sin excepción.</span>',
+      'comp-intro':'No operamos en zonas grises. Cada relación bancaria, cada estructura de financiamiento y cada proceso de visa que gestionamos se ejecuta a través de los canales institucionales oficiales de Colombia — completamente documentado, completamente legal y completamente transparente.',
+      'comp-bank-tag':'Alianza Bancaria Directa','comp-bank-t':'Acceso directo a los principales bancos de Colombia — sin intermediarios, para que tu información financiera nunca salga de las manos correctas.',
+      'comp-bank-d':'AZURA mantiene alianzas institucionales directas con los bancos regulados líderes de Colombia. No hay corredor, no hay intermediario, no hay tercero entre tú y tu financiamiento. Tu información financiera se comparte solo con el banco — y únicamente lo que la ley exige. Nada más.',
+      'comp-bank-1':'Alianzas directas con Bancolombia, Davivienda, BBVA, Scotiabank y Banco de Bogotá — negociadas a nivel institucional, no a través de corredores.',
+      'comp-bank-2':'Tu perfil financiero se presenta directamente a la división de banca privada del banco — garantizando confidencialidad y las condiciones más favorables disponibles.',
+      'comp-bank-3':'Cada estructura de crédito, hipoteca y calendario de pagos es formalmente notariada — dejando un rastro legal limpio e inequívoco que te protege en cada etapa.',
+      'comp-bank-4':'Cumplimiento total bajo SARLAFT — el sistema oficial antilavado de Colombia — para que tu inversión sea legalmente impecable desde el primer día.',
+      'comp-bank-law':'<strong>Marco legal:</strong> Decreto 663 de 1993 (Estatuto Orgánico del Sistema Financiero) · Ley 526 de 1999 (UIAF) · Superintendencia Financiera de Colombia',
+      'comp-visa-tag':'Visa de Inversión · Equipo Legal','comp-visa-t':'Un grupo dedicado de abogados especializados en visas de inversión — trabajando exclusivamente para ti, sin intermediarios.',
+      'comp-visa-d':'AZURA trabaja con un grupo selecto de abogados colombianos especializados exclusivamente en visas de inversión extranjera. Trabajan directamente para ti — no como referidos, no como terceros, sino como parte integral de tu experiencia AZURA. Tus datos migratorios, registros financieros e información personal se manejan únicamente dentro de este círculo cerrado y legalmente protegido.',
+      'comp-visa-1':'Abogados especializados en inmigración con enfoque exclusivo en las rutas Visa M (Migrante — Inversión) y Visa R (Residente) de Colombia para inversores inmobiliarios.',
+      'comp-visa-2':'Sin intermediarios entre tú y tu equipo legal. Tus datos permanecen dentro de una relación única, confidencial y protegida por el secreto profesional.',
+      'comp-visa-3':'Todas las solicitudes se presentan directamente ante la Cancillería — el Ministerio de Relaciones Exteriores de Colombia — bajo privilegio abogado-cliente y total confidencialidad legal.',
+      'comp-visa-4':'Tras 5 años de residencia legal, tu camino a la residencia permanente (Visa R) ya está trazado — nuestro equipo legal planifica desde el primer día.',
+      'comp-visa-law':'<strong>Marco legal:</strong> Resolución 5477 de 2022 — Cancillería · Decreto 1067 de 2015 (Régimen Migratorio) · Secreto profesional bajo Ley 1123 de 2007',
+      'ret-eyebrow':'Retornos en Números','ret-h2':'<span class="dark">Cifras reales.</span><span class="muted"> Resultados reales.</span>',
+      'ret-sub':'Estas no son proyecciones construidas sobre optimismo. Están respaldadas por el historial verificado del mercado de Cartagena, datos reales de transacciones y las ventajas estructurales que solo AZURA puede desbloquear.',
+      'kpi-1':'Apreciación promedio pre-venta al momento de entrega en el corredor de lujo de Cartagena (2019–2024)',
+      'kpi-2':'Rendimiento bruto anual por arrendamiento — rentas de corto plazo de lujo impulsadas por más de 1.2M de visitantes internacionales anuales',
+      'kpi-3':'Precio de entrada menor vs propiedades de lujo comparables en Miami o Cancún — con igual o mayor potencial de rendimiento',
+      'kpi-4':'Múltiplo promedio de ROI vs inmuebles equivalentes en EE.UU. o Europa en un período de tenencia de 5 años',
+      'case-label':'Escenario de Inversión Ejemplo','case-title':'Mozambique Lagoons — Arroyo Grande',
+      'case-sub':'Adquisición en pre-venta, horizonte de 3 años. Basado en transacciones comparables verificadas en el mismo corredor.',
+      'crow-1':'Inversión inicial (pre-venta)','crow-2':'Valor estimado a la entrega (año 3)','crow-3':'Ingreso anual por arrendamiento (post-entrega)','crow-4':'Retorno total a 3 años (plusvalía + arrendamiento)','crow-5':'ROI efectivo a 3 años',
+      'case-disc':'Cifras basadas en datos históricos del mercado y transacciones comparables. El rendimiento pasado no garantiza resultados futuros. Las proyecciones son ilustrativas.',
+      'compare-label':'Comparación de Mercados — Rendimiento Anual','compare-title':'Por qué Cartagena supera al mercado','compare-sub':'Rendimiento bruto promedio de arrendamiento en mercados residenciales de lujo comparables.',
+      'legal-label':'Marco Legal y Regulatorio',
+      'legal-1':'Ley colombiana de Protección de Datos Personales. Regula cómo se recopila, almacena y procesa la información personal — estableciendo tus derechos como titular de los datos.',
+      'legal-2':'Marco regulatorio que hace cumplir la Ley 1581. Exige consentimiento explícito antes de procesar cualquier dato personal y establece estrictos protocolos de seguridad.',
+      'legal-3':'Ley colombiana de Habeas Data Financiero. Protege específicamente la información financiera de las personas — incluyendo datos de inversión, posiciones de capital e historial crediticio.',
+      'legal-4':'Supervisado por la Superintendencia de Industria y Comercio — autoridad oficial de protección de datos de Colombia — garantizando plena responsabilidad institucional.',
+      'legal-5':'Nuestras prácticas se alinean con el Reglamento General de Protección de Datos de la UE — el estándar de privacidad más riguroso del mundo — en beneficio de nuestros clientes internacionales.',
+      'legal-6':'Las transacciones que involucran a personas de nacionalidad estadounidense cumplen con los requisitos federales AML/BSA y se alinean con las directrices de protección al inversionista internacional de la SEC. Todas las operaciones están estructuradas para cumplir con los estándares de debida diligencia y transparencia financiera de EE.UU.',
+      'legal-7':'Para clientes con base en los Emiratos Árabes Unidos y la región GCC, las operaciones se alinean con los estándares regulatorios del DIFC y los protocolos de cumplimiento AML del Banco Central de los EAU — garantizando trazabilidad legal completa a nivel transfronterizo.',
+      'legal-foreign-note':'* Los clientes de origen extranjero también están protegidos por las leyes de su país de residencia. Por esta razón, AZURA mantiene un estricto debido proceso y protocolo en cada transacción con inversionistas internacionales — garantizando trazabilidad legal completa y cumplimiento en todas las jurisdicciones aplicables.'
+    }
+  };
+
+  function applyLang(l){
+    lang = l;
+    var d = T[l];
+    document.querySelectorAll('[data-i18n]').forEach(function(el){
+      var k = el.getAttribute('data-i18n');
+      if(d[k] !== undefined) el.textContent = d[k];
+    });
+    document.querySelectorAll('[data-i18n-html]').forEach(function(el){
+      var k = el.getAttribute('data-i18n-html');
+      if(d[k] !== undefined) el.innerHTML = d[k];
+    });
+    document.querySelectorAll('.lang-opt').forEach(function(opt){
+      opt.classList.toggle('active', opt.getAttribute('data-lang') === l);
+    });
+  }
+
+  document.getElementById('langToggle').addEventListener('click', function(e){
+    var opt = e.target.closest('.lang-opt');
+    if(opt) applyLang(opt.getAttribute('data-lang'));
+  });
+})();
+
+</script>
+</body>
+</html>
+

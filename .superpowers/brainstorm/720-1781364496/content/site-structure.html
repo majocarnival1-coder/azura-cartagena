@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AZURA — Site Structure</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:#0f0f0f;font-family:'Inter',sans-serif;padding:32px 20px 80px;color:#fff;}
+
+h1{text-align:center;font-size:13px;letter-spacing:5px;text-transform:uppercase;font-weight:400;color:#fff;margin-bottom:6px;}
+.sub{text-align:center;font-size:11px;color:rgba(255,255,255,0.35);letter-spacing:2px;text-transform:uppercase;margin-bottom:40px;}
+
+.site{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:3px;}
+
+.section-block{display:grid;grid-template-columns:40px 1fr auto;gap:0;align-items:stretch;border-radius:4px;overflow:hidden;}
+
+.num{display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;letter-spacing:1px;color:#000;padding:16px 0;writing-mode:vertical-lr;background:#c9a84c;}
+
+.content{padding:16px 20px;display:flex;flex-direction:column;gap:4px;}
+.content h3{font-size:13px;font-weight:600;letter-spacing:0.3px;}
+.content p{font-size:11px;line-height:1.6;opacity:0.6;}
+.content .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;}
+.content .tag{font-size:9px;letter-spacing:1.5px;text-transform:uppercase;padding:2px 8px;border-radius:20px;font-weight:500;}
+
+.size{display:flex;align-items:center;padding:0 20px;font-size:10px;letter-spacing:1px;text-transform:uppercase;font-weight:600;opacity:0.5;white-space:nowrap;}
+
+/* Color coding by type */
+.nav-s{background:#1a1a1a;color:#fff;}
+.hero-s{background:#111827;color:#fff;}
+.trust-s{background:#161616;color:#fff;}
+.value-s{background:#0f1f0f;color:#fff;}
+.services-s{background:#1a1a1a;color:#fff;}
+.projects-s{background:#0f0f1f;color:#fff;}
+.why-s{background:#1f1a0f;color:#fff;}
+.process-s{background:#1a1a1a;color:#fff;}
+.testimonials-s{background:#111;color:#fff;}
+.cta-s{background:#1a0f0f;color:#fff;}
+.footer-s{background:#0f0f0f;color:#fff;border:1px solid #222;}
+
+.tag-gold{background:rgba(201,168,76,0.15);color:#c9a84c;}
+.tag-white{background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.7);}
+.tag-green{background:rgba(34,197,94,0.1);color:#4ade80;}
+
+.arrow{text-align:center;color:rgba(255,255,255,0.15);font-size:16px;line-height:1;padding:2px 0;}
+
+.legend{display:flex;gap:20px;justify-content:center;margin-top:24px;flex-wrap:wrap;}
+.legend-item{display:flex;align-items:center;gap:6px;font-size:10px;color:rgba(255,255,255,0.4);letter-spacing:1px;text-transform:uppercase;}
+.legend-dot{width:8px;height:8px;border-radius:50%;}
+</style>
+</head>
+<body>
+
+<h1>AZURA Website — Full Structure</h1>
+<p class="sub">10 sections · English · Clean Bold direction</p>
+
+<div class="site">
+
+  <!-- NAV -->
+  <div class="section-block nav-s">
+    <div class="num" style="background:#555;">01</div>
+    <div class="content">
+      <h3>Navigation</h3>
+      <p>Logo AZURA · Links: Projects · Process · Why Cartagena · About · CTA button "Book a Call" (negro, pill). Fija al hacer scroll, con fondo blur.</p>
+      <div class="tags">
+        <span class="tag tag-white">Fixed</span>
+        <span class="tag tag-white">Blur on scroll</span>
+      </div>
+    </div>
+    <div class="size">Always visible</div>
+  </div>
+
+  <div class="arrow">↓</div>
+
+  <!-- HERO -->
+  <div class="section-block hero-s">
+    <div class="num" style="background:#c9a84c;">02</div>
+    <div class="content">
+      <h3>Hero — The Big Argument</h3>
+      <p>Headline de impacto en bold gigante: "Your money works harder in Cartagena." + subtítulo sobre ROI vs USA/Europa. Fondo con foto de propiedad de lujo en Cartagena. Stats strip debajo: 3–5× ROI · $0 Middlemen · 100% Legal.</p>
+      <div class="tags">
+        <span class="tag tag-gold">Full screen</span>
+        <span class="tag tag-white">Fade in animation</span>
+        <span class="tag tag-green">ROI argument</span>
+      </div>
+    </div>
+    <div class="size">100vh</div>
+  </div>
+
+  <div class="arrow">↓</div>
+
+  <!-- TRUST BAR -->
+  <div class="section-block trust-s">
+    <div class="num" style="background:#333;">03</div>
+    <div class="content">
+      <h3>Trust Bar — Partners</h3>
+      <p>"Partnered with leading developers" — logos de constructoras y bancos aliados en Cartagena. Marquee animado (scroll infinito). Fondo gris muy claro.</p>
+      <div class="tags">
+        <span class="tag tag-white">Marquee scroll</span>
+        <span class="tag tag-green">Social proof</span>
+      </div>
+    </div>
+    <div class="size">~120px</div>
+  </div>
+
+  <div class="arrow">↓</div>
+
+  <!-- WHY CARTAGENA -->
+  <div class="section-block value-s">
+    <div class="num" style="background:#22c55e;">04</div>
+    <div class="content">
+      <h3>Why Cartagena? — The ROI Case</h3>
+      <p>Sección de máximo impacto: comparativa visual entre invertir en USA/Europa vs Cartagena. "Same $300K buys you this in New York… and THIS in Cartagena." Cards side-by-side con cifras reales. El argumento más poderoso del sitio.</p>
+      <div class="tags">
+        <span class="tag tag-gold">★ Key section</span>
+        <span class="tag tag-green">ROI comparison</span>
+        <span class="tag tag-white">Two-column cards</span>
+      </div>
+    </div>
+    <div class="size">Full width</div>
+  </div>
+
+  <div class="arrow">↓</div>
+
+  <!-- WHAT WE DO -->
+  <div class="section-block services-s">
+    <div class="num" style="background:#6366f1;">05</div>
+    <div class="content">
+      <h3>What We Do — 4 Pillars</h3>
+      <p>Grid de 4 servicios en cards: 1) Direct from Developers (sin intermediarios) · 2) Legal & Transparent (100% Colombian law) · 3) Bank Financing (aliados bancarios) · 4) End-to-End Guidance (equipo de 3, de principio a fin).</p>
+      <div class="tags">
+        <span class="tag tag-white">4-column grid</span>
+        <span class="tag tag-white">Icon + title + desc</span>
+      </div>
+    </div>
+    <div class="size">Full width</div>
+  </div>
+
+  <div class="arrow">↓</div>
+
+  <!-- PROJECTS -->
+  <div class="section-block projects-s">
+    <div class="num" style="background:#818cf8;">06</div>
+    <div class="content">
+      <h3>Current Projects — Luxury Developments</h3>
+      <p>Cards de proyectos actuales con foto, nombre, ubicación en Cartagena, precio desde, ROI proyectado. Horizontal scroll o grid 3 cols. CTA "Request Info" en cada card. (Mozambique Lagoons + otros proyectos de Azura).</p>
+      <div class="tags">
+        <span class="tag tag-gold">★ Key section</span>
+        <span class="tag tag-white">Cards with images</span>
+        <span class="tag tag-white">Horizontal scroll</span>
+      </div>
+    </div>
+    <div class="size">Full width</div>
+  </div>
+
+  <div class="arrow">↓</div>
+
+  <!-- HOW IT WORKS -->
+  <div class="section-block process-s">
+    <div class="num" style="background:#f59e0b;">07</div>
+    <div class="content">
+      <h3>How It Works — 5 Steps</h3>
+      <p>Timeline numerado: 1) Discovery Call → 2) Project Selection → 3) Legal Review → 4) Purchase & Financing → 5) You Own It. Similar al roadmap de estatiqs. Horizontal o vertical con línea conectora.</p>
+      <div class="tags">
+        <span class="tag tag-white">Numbered timeline</span>
+        <span class="tag tag-white">Scroll animation</span>
+      </div>
+    </div>
+    <div class="size">Full width</div>
+  </div>
+
+  <div class="arrow">↓</div>
+
+  <!-- WHY AZURA -->
+  <div class="section-block why-s">
+    <div class="num" style="background:#c9a84c;">08</div>
+    <div class="content">
+      <h3>Why AZURA — Trust & Security</h3>
+      <p>La sección de confianza: Equipo de 3 expertos · Data protection · 100% legal · Sin intermediarios · Documentación completa. Split layout: texto izquierda + foto del equipo derecha. Esto es lo que convierte al visitante en cliente.</p>
+      <div class="tags">
+        <span class="tag tag-gold">Trust builder</span>
+        <span class="tag tag-white">Split layout</span>
+        <span class="tag tag-green">Security focus</span>
+      </div>
+    </div>
+    <div class="size">Full width</div>
+  </div>
+
+  <div class="arrow">↓</div>
+
+  <!-- TESTIMONIALS -->
+  <div class="section-block testimonials-s">
+    <div class="num" style="background:#333;">09</div>
+    <div class="content">
+      <h3>Investor Stories — Testimonials</h3>
+      <p>3 testimonios de inversores internacionales (USA, Europa). Quote grande + nombre + país de origen + propiedad comprada. Fondo gris claro, cards limpias.</p>
+      <div class="tags">
+        <span class="tag tag-white">3 cards grid</span>
+        <span class="tag tag-green">Social proof</span>
+      </div>
+    </div>
+    <div class="size">Full width</div>
+  </div>
+
+  <div class="arrow">↓</div>
+
+  <!-- CTA -->
+  <div class="section-block cta-s">
+    <div class="num" style="background:#ef4444;">10</div>
+    <div class="content">
+      <h3>Final CTA — Book Your Free Call</h3>
+      <p>Sección de cierre negra, headline grande: "Ready to invest smarter?" + formulario simple (nombre, email, país, mensaje) o botón directo a WhatsApp/Calendly. Urgencia sin presión.</p>
+      <div class="tags">
+        <span class="tag tag-gold">Conversion section</span>
+        <span class="tag tag-white">Dark background</span>
+        <span class="tag tag-white">WhatsApp / Form</span>
+      </div>
+    </div>
+    <div class="size">Full width</div>
+  </div>
+
+  <div class="arrow">↓</div>
+
+  <!-- FOOTER -->
+  <div class="section-block footer-s">
+    <div class="num" style="background:#222;">11</div>
+    <div class="content">
+      <h3>Footer</h3>
+      <p>Logo · Links de navegación · Contacto · Legal (Privacy Policy, Data Protection) · © 2026 AZURA Real Estate · Cartagena de Indias, Colombia.</p>
+      <div class="tags">
+        <span class="tag tag-white">4 columns</span>
+        <span class="tag tag-white">Privacy Policy</span>
+      </div>
+    </div>
+    <div class="size">~300px</div>
+  </div>
+
+</div>
+
+<div class="legend">
+  <div class="legend-item"><div class="legend-dot" style="background:#c9a84c;"></div>Key / Conversion</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#22c55e;"></div>ROI / Trust</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#6366f1;"></div>Services</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#f59e0b;"></div>Process</div>
+</div>
+
+</body>
+</html>
